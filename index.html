@@ -1,0 +1,3457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clemotor Auto — Kenya's Premier Automotive Service Platform</title>
+  <meta name="description" content="Clemotor Auto connects you with trusted garages and mechanics across Kenya. Book services, compare prices and manage your vehicle maintenance all in one place.">
+  <meta name="keywords" content="car repair, garage services, automotive, Kenya, Nairobi, mechanic, vehicle maintenance">
+  <meta name="theme-color" content="#4a6cf7">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Clemotor Auto — Kenya's Premier Automotive Service Platform">
+  <meta property="og:description" content="Connect with trusted garages and mechanics across Kenya. Book services, compare prices, and manage vehicle maintenance.">
+  <meta property="og:image" content="/images/og-home.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- JSON-LD LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Clemotor Auto",
+    "url": "https://clemotora.example/",
+    "telephone": "+254726142516",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nairobi",
+      "addressCountry": "KE"
+    },
+    "image": "/images/slide1.jpg",
+    "description": "Find certified garages and book vehicle services across Kenya."
+  }
+  </script>
+
+  <!-- Fonts & icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    /* CSS Variables - Enhanced Color Palette */
+    :root {
+      --primary: #7C3AED;
+      --primary-light: #8B5CF6;
+      --primary-dark: #5B21B6;
+      --secondary: #6B7280;
+      --accent: #10B981;
+      --accent-light: #34D399;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --light: #F8FAFC;
+      --dark: #1F2937;
+      --card: #FFFFFF;
+      --border-radius: 16px;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.12);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+    }
+
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      color: var(--dark);
+      background-color: var(--light);
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header Styles - Enhanced */
+    header {
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 800;
+      font-size: 1.7rem;
+      gap: 12px;
+    }
+
+    .logo-font {
+      font-family: 'Pacifico', cursive;
+      background: var(--gradient-primary);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--primary);
+      padding: 8px;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+
+    .nav-toggle:hover {
+      background: rgba(124, 58, 237, 0.1);
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--dark);
+      padding: 12px 20px;
+      font-weight: 600;
+      transition: var(--transition);
+      border-radius: var(--border-radius);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+      background: rgba(124, 58, 237, 0.08);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      border-radius: 3px;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 70%;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Button Styles - Enhanced */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--border-radius);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn.primary {
+      background: plum;
+      color: white;
+      box-shadow: plum;
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn.outline {
+      background-color: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn.outline:hover {
+      background-color: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .btn.accent {
+      background: var(--gradient-accent);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .btn.accent:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn.small {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+
+    .btn.large {
+      padding: 18px 36px;
+      font-size: 1.1rem;
+    }
+
+    /* Dropdown Styles - Enhanced */
+    .register-group {
+      position: relative;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: white;
+      box-shadow: var(--shadow-hover);
+      border-radius: var(--border-radius);
+      padding: 12px 0;
+      min-width: 240px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(124, 58, 237, 0.1);
+      transform: translateY(-10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .dropdown.show {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dropdown a {
+      padding: 14px 20px;
+      text-decoration: none;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .dropdown a:hover {
+      background: rgba(124, 58, 237, 0.08);
+      color: var(--primary);
+      padding-left: 24px;
+    }
+
+    .dropdown a i {
+      color: var(--primary);
+      width: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Modal Styles - Enhanced */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      padding: 20px;
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--border-radius);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(20px);
+      transition: var(--transition);
+      box-shadow: var(--shadow-hover);
+      animation: modalSlideUp 0.3s ease-out;
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        transform: translateY(40px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      padding: 24px;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--gradient-primary);
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: white;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .close-modal:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-body {
+      padding: 32px;
+    }
+
+    /* Form Styles - Enhanced */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: var(--transition);
+      background-color: white;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+      background-color: white;
+    }
+
+    .form-control.error {
+      border-color: var(--danger);
+      background-color: rgba(239, 68, 68, 0.02);
+    }
+
+    .form-control.success {
+      border-color: var(--accent);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .form-footer {
+      margin-top: 28px;
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #E5E7EB;
+    }
+
+    .form-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+      background: rgba(124, 58, 237, 0.08);
+    }
+
+    .error-message {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+      font-weight: 500;
+    }
+
+    .success-message {
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    /* Hero Section - Enhanced */
+    .hero {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 140px 0 100px;
+      position: relative;
+      overflow: hidden;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-left {
+      flex: 1;
+    }
+
+    .hero-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .brand-head {
+      font-size: 3.5rem;
+      margin-bottom: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFFFFF 0%, rgba(255, 255, 255, 0.9) 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-head .logo-font {
+      display: block;
+      font-size: 4rem;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F3E8FF 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      max-width: 580px;
+      line-height: 1.8;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .hero-ctas .btn {
+      padding: 16px 32px;
+      font-size: 1.1rem;
+    }
+
+    .hero-ctas .btn.primary {
+      background-color: white;
+      color: var(--primary);
+      border: none;
+    }
+
+    .hero-ctas .btn.primary:hover {
+      background-color: rgba(255, 255, 255, 0.95);
+      transform: translateY(-3px);
+    }
+
+    .hero-ctas .btn.outline {
+      border-color: white;
+      color: white;
+      background: transparent;
+    }
+
+    .hero-ctas .btn.outline:hover {
+      background-color: white;
+      color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .stat {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 32px 24px;
+      border-radius: var(--border-radius);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: var(--transition);
+    }
+
+    .stat:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F3E8FF 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    /* Search Section - Enhanced */
+    .search-section {
+      padding: 100px 0;
+      background-color: white;
+      position: relative;
+    }
+
+    .search-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    }
+
+    .search-section h2 {
+      text-align: center;
+      margin-bottom: 16px;
+      color: var(--dark);
+      font-size: 2.8rem;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--secondary);
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .search-form {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(124, 58, 237, 0.1);
+    }
+
+    .search-row {
+      display: flex;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 20px 60px 20px 56px;
+      border: 2px solid #E5E7EB;
+      border-radius: var(--border-radius);
+      font-size: 1.1rem;
+      background-color: white;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .location-btn {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 1.3rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .location-btn:hover {
+      background: rgba(124, 58, 237, 0.1);
+    }
+
+    .search-btn {
+      padding: 20px 32px;
+      font-size: 1.1rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .chip {
+      padding: 12px 24px;
+      background-color: white;
+      border: 2px solid #E5E7EB;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .chip.active, .chip:hover {
+      background: var(--gradient-primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Sections - Enhanced */
+    section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+      color: var(--dark);
+      font-size: 2.8rem;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--gradient-primary);
+      border-radius: 2px;
+    }
+
+    /* Garages Grid - Enhanced */
+    .garages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    .garage-card {
+      background: var(--card);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      border: 1px solid rgba(124, 58, 237, 0.1);
+    }
+
+    .garage-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .garage-image {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      background-color: #F3F4F6;
+    }
+
+    .garage-image::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.2) 100%);
+    }
+
+    .garage-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--gradient-accent);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .garage-content {
+      padding: 28px;
+    }
+
+    .garage-name {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .garage-location {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--secondary);
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .garage-location i {
+      color: var(--primary);
+    }
+
+    .garage-services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .service-tag {
+      background: rgba(124, 58, 237, 0.08);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .garage-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .stars {
+      color: var(--warning);
+      font-size: 1.1rem;
+    }
+
+    .rating-value {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 1.1rem;
+    }
+
+    .reviews {
+      color: var(--secondary);
+      font-size: 0.9rem;
+    }
+
+    .garage-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .garage-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .section-cta {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    /* Testimonials - Enhanced */
+    .testimonials-section {
+      background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 32px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 40px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      border: 1px solid rgba(124, 58, 237, 0.1);
+      transition: var(--transition);
+    }
+
+    .testimonial:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .testimonial::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 4rem;
+      color: var(--primary);
+      opacity: 0.1;
+      font-family: serif;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 24px;
+      color: var(--dark);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial footer {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    /* Services - Enhanced */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 32px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid rgba(124, 58, 237, 0.1);
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .service-card h4 {
+      margin-bottom: 20px;
+      color: var(--dark);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .service-card > p {
+      color: var(--secondary);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .service-card ul {
+      list-style: none;
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .service-card li {
+      margin-bottom: 12px;
+      padding-left: 32px;
+      position: relative;
+      color: var(--dark);
+    }
+
+    .service-card li:before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* Contact - Enhanced */
+    .contact-brief {
+      background: var(--gradient-primary);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-brief::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-grid > div {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 32px;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: var(--transition);
+    }
+
+    .contact-grid > div:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .contact-grid h4 {
+      margin-bottom: 16px;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    .contact-grid p {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.1rem;
+    }
+
+    .contact-grid i {
+      font-size: 1.3rem;
+      color: white;
+    }
+
+    /* Footer - Enhanced */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 80px 0 30px;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 16px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: var(--transition);
+      font-weight: 500;
+      padding: 4px 0;
+      display: inline-block;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 30px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.95rem;
+    }
+
+    /* User Profile - Enhanced */
+    .user-profile {
+      display: none;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-profile.active {
+      display: flex;
+    }
+
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #userName {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .user-role {
+      font-size: 0.85rem;
+      color: var(--secondary);
+    }
+
+    /* Dashboard Link */
+    .dashboard-link {
+      margin-left: 16px;
+    }
+
+    /* Loading Spinner - Enhanced */
+    .spinner {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--secondary);
+      font-size: 1.1rem;
+    }
+
+    .loading::after {
+      content: '...';
+      animation: dots 1.5s steps(4, end) infinite;
+    }
+
+    @keyframes dots {
+      0%, 20% { content: ''; }
+      40% { content: '.'; }
+      60% { content: '..'; }
+      80%, 100% { content: '...'; }
+    }
+
+    /* Toast Notifications - Enhanced */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      padding: 20px 24px;
+      border-radius: var(--border-radius);
+      color: white;
+      z-index: 3000;
+      box-shadow: var(--shadow-hover);
+      transform: translateX(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      max-width: 400px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .toast.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(52, 211, 153, 0.95));
+    }
+
+    .toast.error {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.95), rgba(248, 113, 113, 0.95));
+    }
+
+    .toast.info {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.95), rgba(139, 92, 246, 0.95));
+    }
+
+    /* Service Modal - Enhanced */
+    .service-modal .modal-content {
+      max-width: 700px;
+    }
+
+    .service-list {
+      margin: 20px 0;
+    }
+
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+      transition: var(--transition);
+    }
+
+    .service-item:hover {
+      background: rgba(124, 58, 237, 0.03);
+      border-radius: 12px;
+      margin: 4px 0;
+    }
+
+    .service-item:last-child {
+      border-bottom: none;
+    }
+
+    .service-info h4 {
+      margin-bottom: 8px;
+      color: var(--dark);
+      font-size: 1.2rem;
+    }
+
+    .service-info p {
+      color: var(--secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .service-price {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    /* Dashboard Section - Enhanced */
+    #userDashboard {
+      background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+    }
+
+    #userDashboard .container {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 60px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(124, 58, 237, 0.1);
+    }
+
+    #dashboardGreeting {
+      font-size: 2rem;
+      margin: 0;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    #dashboardRole {
+      color: var(--secondary);
+      margin: 8px 0 0;
+      font-size: 1.1rem;
+      background: rgba(124, 58, 237, 0.08);
+      padding: 8px 16px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+
+    #dashboardContent {
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(124, 58, 237, 0.1);
+    }
+
+    /* Role-specific fields */
+    .role-specific-fields {
+      background: rgba(124, 58, 237, 0.03);
+      padding: 24px;
+      border-radius: var(--border-radius);
+      margin: 24px 0;
+      border: 2px dashed rgba(124, 58, 237, 0.2);
+    }
+
+    .role-specific-fields h4 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .role-specific-fields h4::before {
+      content: '🏢';
+      font-size: 1.5rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .container {
+        max-width: 1000px;
+      }
+      
+      .brand-head {
+        font-size: 3rem;
+      }
+      
+      .brand-head .logo-font {
+        font-size: 3.5rem;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 60px;
+      }
+      
+      .hero-ctas {
+        justify-content: center;
+      }
+      
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 500px;
+        margin: 0 auto;
+      }
+      
+      .brand-head {
+        font-size: 2.5rem;
+      }
+      
+      .brand-head .logo-font {
+        font-size: 3rem;
+      }
+      
+      .section-title {
+        font-size: 2.5rem;
+      }
+      
+      .garages-grid,
+      .services-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: block;
+      }
+      
+      .primary-nav {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        display: none;
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
+        padding: 20px;
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+      }
+      
+      .primary-nav.active {
+        display: block;
+        animation: slideDown 0.3s ease-out;
+      }
+      
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .nav-list {
+        flex-direction: column;
+        gap: 12px;
+      }
+      
+      .nav-link {
+        padding: 16px 20px;
+        text-align: center;
+      }
+      
+      .search-row {
+        flex-direction: column;
+      }
+      
+      .search-btn {
+        margin-left: 0;
+        margin-top: 16px;
+      }
+      
+      .actions {
+        display: flex;
+      }
+
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .garage-actions {
+        flex-direction: column;
+      }
+      
+      .hero {
+        padding: 120px 0 80px;
+      }
+      
+      .brand-head {
+        font-size: 2.2rem;
+      }
+      
+      .brand-head .logo-font {
+        font-size: 2.5rem;
+      }
+      
+      .lead {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+      
+      .search-form {
+        padding: 30px 24px;
+      }
+      
+      .modal-body {
+        padding: 24px;
+      }
+      
+      #userDashboard .container {
+        padding: 40px 24px;
+      }
+      
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 20px;
+      }
+      
+      .brand {
+        font-size: 1.4rem;
+      }
+      
+      .logo-font {
+        font-size: 1.6rem;
+      }
+      
+      .brand-head {
+        font-size: 1.8rem;
+      }
+      
+      .brand-head .logo-font {
+        font-size: 2rem;
+      }
+      
+      .hero-ctas {
+        flex-direction: column;
+      }
+      
+      .hero-ctas .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      
+      .garages-grid,
+      .services-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .search-form {
+        padding: 24px 20px;
+      }
+      
+      .modal-content {
+        width: 95%;
+      }
+      
+      .toast {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to main content</a>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
+  <header>
+    <div class="container header-container">
+      <a class="brand" href="#">
+        <span class="logo-font">Clemotor Auto</span>
+      </a>
+
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav id="primaryNav" class="primary-nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link active">Home</a></li>
+          <li><a href="#featuredGarages" class="nav-link">Garages</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions">
+        <div class="register-group">
+          <button id="registerBtn" class="btn outline" aria-haspopup="true" aria-expanded="false">
+            <i class="fa fa-user-plus" aria-hidden="true"></i>
+            <span class="btn-text">Register</span>
+          </button>
+          <div id="registerMenu" class="dropdown" role="menu">
+            <a role="menuitem" href="#" data-role="owner"><i class="fa fa-building"></i> As Garage Owner</a>
+            <a role="menuitem" href="#" data-role="customer"><i class="fa fa-user"></i> As Customer</a>
+          </div>
+        </div>
+
+        <button id="loginBtn" class="btn primary"><i class="fa fa-sign-in-alt"></i> <span class="btn-text">Log in</span></button>
+        <div id="userProfile" class="user-profile">
+          <div class="user-avatar" id="userInitials">U</div>
+          <div class="user-info">
+            <span id="userName">User</span>
+            <span class="user-role" id="userRoleBadge">Customer</span>
+          </div>
+          <button id="logoutBtn" class="btn outline small"><i class="fa fa-sign-out-alt"></i></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Welcome Back!</h3>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+            <div class="error-message" id="loginEmailError">Please enter a valid email address</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+            <div class="error-message" id="loginPasswordError">Password is required</div>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn primary" style="width: 100%;" id="loginSubmitBtn">
+              <span id="loginBtnText">Sign In</span>
+              <div class="spinner" id="loginSpinner" style="display: none;"></div>
+            </button>
+          </div>
+          <div class="form-footer">
+            <p>New to Clemotor Auto? <a href="#" id="showRegister">Create an account</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="registerTitle">Join Clemotor Auto</h3>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="registerForm">
+          <input type="hidden" id="userRole" value="customer">
+          
+          <!-- Common Fields for All Users -->
+          <div class="form-group">
+            <label class="form-label" for="registerName">Full Name *</label>
+            <input type="text" id="registerName" class="form-control" placeholder="John Doe" required>
+            <div class="error-message" id="registerNameError">Full name is required</div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="registerEmail">Email Address *</label>
+            <input type="email" id="registerEmail" class="form-control" placeholder="john@example.com" required>
+            <div class="error-message" id="registerEmailError">Please enter a valid email address</div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="registerPhone">Phone Number *</label>
+            <input type="tel" id="registerPhone" class="form-control" placeholder="+254712345678" required>
+            <div class="error-message" id="registerPhoneError">Please enter a valid Kenyan phone number</div>
+            <div class="success-message" id="phoneValid">Phone number is valid</div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="registerPassword">Password *</label>
+              <input type="password" id="registerPassword" class="form-control" placeholder="At least 6 characters" required minlength="6">
+              <div class="error-message" id="registerPasswordError">Password must be at least 6 characters</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="registerConfirmPassword">Confirm Password *</label>
+              <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Confirm your password" required>
+              <div class="error-message" id="registerConfirmPasswordError">Passwords do not match</div>
+              <div class="success-message" id="passwordMatch">Passwords match</div>
+            </div>
+          </div>
+
+          <!-- Garage Owner Specific Fields -->
+          <div id="ownerFields" class="role-specific-fields" style="display: none;">
+            <h4>Garage Information</h4>
+            <div class="form-group">
+              <label class="form-label" for="garageName">Garage Name *</label>
+              <input type="text" id="garageName" class="form-control" placeholder="Nairobi Auto Experts">
+              <div class="error-message" id="garageNameError">Garage name is required</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="garageLocation">Garage Location *</label>
+              <input type="text" id="garageLocation" class="form-control" placeholder="e.g., Westlands, Nairobi">
+              <div class="error-message" id="garageLocationError">Garage location is required</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <button type="submit" class="btn primary" style="width: 100%;" id="registerSubmitBtn">
+              <span id="registerBtnText">Create Account</span>
+              <div class="spinner" id="registerSpinner" style="display: none;"></div>
+            </button>
+          </div>
+          
+          <div class="form-footer">
+            <p>Already have an account? <a href="#" id="showLogin">Sign in here</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Modal -->
+  <div id="serviceModal" class="modal service-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="serviceModalTitle">Available Services</h3>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="serviceModalContent"></div>
+      </div>
+    </div>
+  </div>
+  
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h1 class="brand-head">
+            <span class="logo-font">Clemotor Auto</span>
+            Your Trusted Automotive Service Partner
+          </h1>
+          <p class="lead">Connecting vehicle owners with certified garages and skilled mechanics across Kenya. Book, compare and manage vehicle services in minutes.</p>
+          <div class="hero-ctas">
+            <button class="btn primary" id="findGarageBtn"><i class="fa fa-search"></i> Find a Garage</button>
+            <button class="btn outline" id="learnMoreBtn"><i class="fa fa-info-circle"></i> Learn More</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-number">150+</div>
+              <div class="stat-label">Certified Garages</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">5,000+</div>
+              <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Support</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">50+</div>
+              <div class="stat-label">Services Offered</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <div class="container">
+        <h2>Find Trusted Garages Near You</h2>
+        <p class="muted">Discover certified automotive service providers in your area</p>
+
+        <form class="search-form" role="search" aria-label="Search garages">
+          <div class="search-row">
+            <div class="input-wrap">
+              <i class="fa fa-search search-icon" aria-hidden="true"></i>
+              <input class="search-input" type="search" placeholder="Enter location, suburb or service (e.g., Westlands, oil change)" autocomplete="off">
+              <button class="location-btn" type="button" title="Use my location"><i class="fa fa-location-arrow" aria-hidden="true"></i></button>
+            </div>
+            <button class="btn primary search-btn" type="submit"><i class="fa fa-search"></i> Search</button>
+          </div>
+
+          <div class="filters" role="toolbar" aria-label="Service filters">
+            <button type="button" class="chip active">All Services</button>
+            <button type="button" class="chip">Oil Change</button>
+            <button type="button" class="chip">Brake Repair</button>
+            <button type="button" class="chip">Engine Repair</button>
+            <button type="button" class="chip">Tire Services</button>
+            <button type="button" class="chip">Electrical</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Featured Garages -->
+    <section class="garages-section" id="featuredGarages">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Featured Garages</h2>
+          <p class="muted">Top-rated garages recommended for you</p>
+        </div>
+
+        <div class="garages-grid" id="garagesGrid">
+          <!-- Garages will be populated by JavaScript -->
+        </div>
+
+        <div class="section-cta">
+          <button class="btn outline large" id="viewAllGarages">View All Garages <i class="fa fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+      <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonials-grid">
+          <blockquote class="testimonial">
+            <p>"Found a reliable garage in minutes — excellent service and fair price. Clemotor Auto saved me time and money!"</p>
+            <footer>— Sarah M., Nairobi</footer>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>"As a garage owner, Clemotor Auto helped me increase bookings significantly. The platform is easy to use and brings quality customers."</p>
+            <footer>— James K., Garage Owner</footer>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>"I was new to Nairobi and didn't know any mechanics. Clemotor Auto connected me with a trustworthy garage that fixed my car perfectly."</p>
+            <footer>— David W., Expat Customer</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Our Services</h2>
+          <p class="muted">Comprehensive automotive services for all your needs</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <h4>Routine Maintenance</h4>
+            <p>Keep your vehicle running smoothly with regular check-ups and services.</p>
+            <ul>
+              <li>Oil Changes</li>
+              <li>Filter Replacements</li>
+              <li>Fluid Checks</li>
+              <li>Tire Rotation</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <h4>Brake Services</h4>
+            <p>Ensure your safety with professional brake inspection and repair.</p>
+            <ul>
+              <li>Brake Pad Replacement</li>
+              <li>Rotor Resurfacing</li>
+              <li>Brake Fluid Flush</li>
+              <li>ABS Diagnostics</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <h4>Engine Repair</h4>
+            <p>Expert diagnosis and repair for all engine-related issues.</p>
+            <ul>
+              <li>Engine Diagnostics</li>
+              <li>Tune-ups</li>
+              <li>Timing Belt Replacement</li>
+              <li>Overheating Issues</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-brief" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <h4>Address</h4>
+            <p class="muted"><i class="fa fa-map-marker-alt"></i> Nairobi, Kenya</p>
+          </div>
+          <div>
+            <h4>Working Hours</h4>
+            <p class="muted"><i class="fa fa-clock"></i> Mon–Fri 09:00–18:00</p>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <p class="muted"><i class="fa fa-envelope"></i> support@clemotor.tom</p>
+          </div>
+          <div>
+            <h4>Phone</h4>
+            <p class="muted"><i class="fa fa-phone"></i> +254 752 614 251</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="userDashboard" style="display:none;">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px;">
+          <div>
+            <h2 id="dashboardGreeting" style="margin:0; font-size:1.6rem;"></h2>
+            <p id="dashboardRole" style="color:var(--secondary); margin:6px 0 0;"></p>
+          </div>
+          <div>
+            <button id="goToFullDashboard" class="btn small outline" style="display:none;">Open Full Dashboard</button>
+          </div>
+        </div>
+
+        <div id="dashboardContent" style="margin-top:20px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3 class="logo-font">Clemotor Auto</h3>
+        <p class="muted">Your trusted partner for finding reliable automotive services across Kenya.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#featuredGarages">Garages</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <small>&copy; <span id="year"></span> Clemotor Auto — All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Application State
+    const AppState = {
+      currentUser: null,
+      garages: {},
+      bookings: [],
+      currentBooking: {
+        garageId: null,
+        service: null,
+        vehicle: null,
+        date: null,
+        time: null
+      }
+    };
+
+    // API Configuration for WAMP - FIXED
+    const API_CONFIG = {
+      baseUrl: window.location.origin + '/clemotor/',
+      endpoints: {
+        login: 'login.php',
+        register: 'register.php',
+        garages: 'garages.php',
+        services: 'services.php',
+        bookings: 'bookings.php'
+      }
+    };
+
+    // Utility Functions
+    const Utils = {
+      // Show toast notification
+      showToast(message, type = 'info', duration = 5000) {
+        const toastContainer = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+          <div style="display:flex;align-items:center;gap:12px;">
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}" style="font-size:1.3rem;"></i>
+            <span>${message}</span>
+          </div>
+        `;
+        toastContainer.appendChild(toast);
+        
+        // Show toast
+        setTimeout(() => toast.classList.add('show'), 100);
+        
+        // Remove toast after duration
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 300);
+        }, duration);
+      },
+
+      // Validate email format
+      validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+      },
+
+      // Validate phone number (Kenyan format) - FIXED
+      validatePhone(phone) {
+        const cleaned = phone.replace(/\D/g, '');
+        // Accepts: 0712345678, 712345678, +254712345678, 254712345678
+        const re = /^(?:(?:\+?254|0)?[17]\d{8})$/;
+        return re.test(cleaned);
+      },
+
+      // Format date
+      formatDate(dateString) {
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        return new Date(dateString).toLocaleDateString('en-US', options);
+      },
+
+      // Generate star ratings
+      generateStars(rating) {
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 >= 0.5;
+        const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+        
+        let stars = '';
+        
+        // Full stars
+        for (let i = 0; i < fullStars; i++) {
+          stars += '<i class="fas fa-star"></i>';
+        }
+        
+        // Half star
+        if (hasHalfStar) {
+          stars += '<i class="fas fa-star-half-alt"></i>';
+        }
+        
+        // Empty stars
+        for (let i = 0; i < emptyStars; i++) {
+          stars += '<i class="far fa-star"></i>';
+        }
+        
+        return stars;
+      },
+
+      // Set loading state for button
+      setButtonLoading(button, isLoading) {
+        const spinner = button.querySelector('.spinner');
+        const text = button.querySelector('span');
+        
+        if (isLoading) {
+          button.disabled = true;
+          if (spinner) spinner.style.display = 'inline-block';
+          if (text) text.style.opacity = '0.7';
+        } else {
+          button.disabled = false;
+          if (spinner) spinner.style.display = 'none';
+          if (text) text.style.opacity = '1';
+        }
+      },
+
+      // Redirect to appropriate dashboard based on user role
+      redirectToDashboard(role) {
+        switch(role) {
+          case 'customer':
+            window.location.href = 'customer-dashboard.html';
+            break;
+          case 'garage_owner':
+            window.location.href = 'garage-dashboard.html';
+            break;
+          default:
+            this.showToast('Unknown user role', 'error');
+        }
+      },
+
+      // Get API URL - FIXED
+      getApiUrl(endpoint) {
+        if (endpoint.startsWith('/')) {
+          return endpoint;
+        }
+        return `${API_CONFIG.baseUrl}${endpoint}`;
+      },
+
+      // Handle API errors
+      handleApiError(error, defaultMessage = 'An error occurred') {
+        console.error('API Error:', error);
+        if (error.message && error.message.includes('Failed to fetch')) {
+          return 'Cannot connect to server. Please check your internet connection and make sure WAMP server is running.';
+        }
+        return defaultMessage;
+      },
+
+      // Get user initials
+      getInitials(name) {
+        if (!name) return 'U';
+        return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+      },
+
+      // Format phone number - FIXED
+      formatPhone(phone) {
+        const cleaned = phone.replace(/\D/g, '');
+        if (cleaned.startsWith('0')) {
+          return `+254${cleaned.substring(1)}`;
+        } else if (cleaned.startsWith('254')) {
+          return `+${cleaned}`;
+        } else if (cleaned.startsWith('7') && cleaned.length === 9) {
+          return `+254${cleaned}`;
+        }
+        return `+${cleaned}`;
+      }
+    };
+
+    // API Service - UPDATED FOR PHP BACKEND
+    const ApiService = {
+      // User authentication
+      async login(email, password) {
+        try {
+          const response = await fetch(Utils.getApiUrl(API_CONFIG.endpoints.login), {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({ 
+              email: email,
+              password: password
+            })
+          });
+          
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          
+          const result = await response.json();
+          console.log('Login response:', result);
+          return result;
+        } catch (error) {
+          console.error('Login API error:', error);
+          return { 
+            success: false, 
+            error: Utils.handleApiError(error, 'Login failed. Please try again.') 
+          };
+        }
+      },
+
+      async register(userData) {
+        try {
+          console.log('Sending registration data:', userData);
+          
+          const response = await fetch(Utils.getApiUrl(API_CONFIG.endpoints.register), {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(userData)
+          });
+          
+          console.log('Response status:', response.status);
+          
+          const responseText = await response.text();
+          console.log('Raw response:', responseText);
+          
+          let result;
+          try {
+            result = JSON.parse(responseText);
+          } catch (parseError) {
+            console.error('JSON parse error:', parseError);
+            return { 
+              success: false, 
+              error: 'Invalid server response format' 
+            };
+          }
+          
+          return result;
+        } catch (error) {
+          console.error('Register API error:', error);
+          return { 
+            success: false, 
+            error: Utils.handleApiError(error, 'Registration failed. Please try again.') 
+          };
+        }
+      },
+
+      // Garage data
+      async getGarages() {
+        try {
+          const response = await fetch(Utils.getApiUrl(API_CONFIG.endpoints.garages));
+          
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          
+          const result = await response.json();
+          return result;
+        } catch (error) {
+          console.error('Error fetching garages:', error);
+          return { success: false, data: [], error: 'Failed to load garages' };
+        }
+      },
+
+      async getServices(garageId = null) {
+        try {
+          let url = Utils.getApiUrl(API_CONFIG.endpoints.services);
+          if (garageId) {
+            url += `?garage_id=${garageId}`;
+          }
+          
+          const response = await fetch(url);
+          
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          
+          return await response.json();
+        } catch (error) {
+          console.error('Error fetching services:', error);
+          return { success: false, data: [], error: 'Failed to load services' };
+        }
+      }
+    };
+
+    // DOM Elements
+    const DOM = {
+      // Modals
+      modals: document.querySelectorAll('.modal'),
+      loginModal: document.getElementById('loginModal'),
+      registerModal: document.getElementById('registerModal'),
+      serviceModal: document.getElementById('serviceModal'),
+      
+      // Buttons
+      navToggle: document.getElementById('navToggle'),
+      registerBtn: document.getElementById('registerBtn'),
+      loginBtn: document.getElementById('loginBtn'),
+      logoutBtn: document.getElementById('logoutBtn'),
+      findGarageBtn: document.getElementById('findGarageBtn'),
+      learnMoreBtn: document.getElementById('learnMoreBtn'),
+      viewAllGarages: document.getElementById('viewAllGarages'),
+      
+      // Forms
+      loginForm: document.getElementById('loginForm'),
+      registerForm: document.getElementById('registerForm'),
+      
+      // User Profile
+      userProfile: document.getElementById('userProfile'),
+      userName: document.getElementById('userName'),
+      userInitials: document.getElementById('userInitials'),
+      userRoleBadge: document.getElementById('userRoleBadge'),
+      
+      // Navigation
+      primaryNav: document.getElementById('primaryNav'),
+      registerMenu: document.getElementById('registerMenu'),
+      
+      // Other
+      garagesGrid: document.getElementById('garagesGrid'),
+      chips: document.querySelectorAll('.chip'),
+      searchForm: document.querySelector('.search-form')
+    };
+
+    // Global modal functions (will be defined later)
+    let openModal, closeModal;
+
+    // Event Listeners
+    function initEventListeners() {
+      // Set current year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile navigation toggle
+      DOM.navToggle.addEventListener('click', toggleMobileNav);
+      
+      // Register dropdown toggle
+      DOM.registerBtn.addEventListener('click', toggleRegisterMenu);
+      
+      // Close dropdown when clicking outside
+      document.addEventListener('click', closeRegisterMenuOnClickOutside);
+      
+      // Service filter chips
+      DOM.chips.forEach(chip => {
+        chip.addEventListener('click', handleChipClick);
+      });
+      
+      // Scroll to featured garages
+      DOM.findGarageBtn.addEventListener('click', scrollToFeaturedGarages);
+      
+      // Learn more button
+      DOM.learnMoreBtn.addEventListener('click', scrollToServices);
+      
+      // View all garages button
+      DOM.viewAllGarages.addEventListener('click', scrollToFeaturedGarages);
+      
+      // Search form
+      DOM.searchForm.addEventListener('submit', handleSearch);
+      
+      // Location button
+      document.querySelector('.location-btn').addEventListener('click', handleLocationClick);
+      
+      // Modal functionality
+      setupModalFunctionality();
+      
+      // Form submissions
+      DOM.loginForm.addEventListener('submit', handleLogin);
+      DOM.registerForm.addEventListener('submit', handleRegistration);
+      
+      // Logout functionality
+      DOM.logoutBtn.addEventListener('click', handleLogout);
+      
+      // Register menu items
+      setupRegisterMenuItems();
+      
+      // Real-time validation
+      setupRealTimeValidation();
+    }
+
+    // Navigation Functions
+    function toggleMobileNav() {
+      const isExpanded = DOM.navToggle.getAttribute('aria-expanded') === 'true';
+      DOM.navToggle.setAttribute('aria-expanded', !isExpanded);
+      DOM.primaryNav.classList.toggle('active');
+      DOM.navToggle.innerHTML = isExpanded ? '<i class="fas fa-bars"></i>' : '<i class="fas fa-times"></i>';
+    }
+
+    function toggleRegisterMenu() {
+      const isExpanded = DOM.registerBtn.getAttribute('aria-expanded') === 'true';
+      DOM.registerBtn.setAttribute('aria-expanded', !isExpanded);
+      DOM.registerMenu.classList.toggle('show');
+    }
+
+    function closeRegisterMenuOnClickOutside(e) {
+      if (!DOM.registerBtn.contains(e.target) && !DOM.registerMenu.contains(e.target)) {
+        DOM.registerBtn.setAttribute('aria-expanded', 'false');
+        DOM.registerMenu.classList.remove('show');
+      }
+    }
+
+    function handleChipClick() {
+      DOM.chips.forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+      Utils.showToast(`Filtering by: ${this.textContent}`, 'info');
+    }
+
+    function scrollToFeaturedGarages() {
+      document.getElementById('featuredGarages').scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+
+    function scrollToServices() {
+      document.getElementById('services').scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      const searchInput = document.querySelector('.search-input');
+      Utils.showToast(`Searching for: ${searchInput.value || 'all garages'}`, 'info');
+    }
+
+    function handleLocationClick() {
+      Utils.showToast('Getting your location...', 'info');
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            Utils.showToast('Location detected! Showing nearby garages.', 'success');
+          },
+          (error) => {
+            Utils.showToast('Unable to get location. Please enter manually.', 'error');
+          }
+        );
+      } else {
+        Utils.showToast('Geolocation not supported by your browser', 'error');
+      }
+    }
+
+    // Modal Functions
+    function setupModalFunctionality() {
+      const closeButtons = document.querySelectorAll('.close-modal');
+      const showRegister = document.getElementById('showRegister');
+      const showLogin = document.getElementById('showLogin');
+      
+      // Open modal function
+      openModal = function(modal) {
+        DOM.modals.forEach(m => {
+          m.classList.remove('active');
+          m.style.display = 'none';
+        });
+        modal.style.display = 'flex';
+        setTimeout(() => {
+          modal.classList.add('active');
+        }, 10);
+        document.body.style.overflow = 'hidden';
+      };
+
+      // Close modal function
+      closeModal = function() {
+        DOM.modals.forEach(m => {
+          m.classList.remove('active');
+          setTimeout(() => {
+            m.style.display = 'none';
+          }, 300);
+        });
+        document.body.style.overflow = 'auto';
+        
+        // Reset forms
+        document.getElementById('loginForm').reset();
+        document.getElementById('registerForm').reset();
+        
+        // Clear errors
+        clearFormErrors();
+      };
+
+      // Event listeners for modals
+      DOM.loginBtn.addEventListener('click', () => openModal(DOM.loginModal));
+      showRegister.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeModal();
+        setTimeout(() => openModal(DOM.registerModal), 350);
+      });
+      showLogin.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeModal();
+        setTimeout(() => openModal(DOM.loginModal), 350);
+      });
+      closeButtons.forEach(btn => {
+        btn.addEventListener('click', closeModal);
+      });
+
+      // Close modal when clicking outside
+      DOM.modals.forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            closeModal();
+          }
+        });
+      });
+    }
+
+    // Registration Functions
+    function setupRegisterMenuItems() {
+      const registerMenuItems = document.querySelectorAll('#registerMenu a');
+      registerMenuItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          const role = item.getAttribute('data-role');
+          document.getElementById('userRole').value = role;
+          
+          showRoleSpecificFields(role);
+          openModal(DOM.registerModal);
+          DOM.registerMenu.classList.remove('show');
+          DOM.registerBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    function showRoleSpecificFields(role) {
+      // Hide all role-specific fields
+      document.querySelectorAll('.role-specific-fields').forEach(field => {
+        field.style.display = 'none';
+      });
+      
+      // Show fields for selected role
+      if (role === 'owner') {
+        document.getElementById('ownerFields').style.display = 'block';
+        document.getElementById('registerBtnText').textContent = 'Create Garage Owner Account';
+        document.getElementById('userRole').value = 'garage_owner';
+      } else {
+        document.getElementById('registerBtnText').textContent = 'Create Customer Account';
+        document.getElementById('userRole').value = 'customer';
+      }
+    }
+
+    // Form Validation
+    function validateLoginForm() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      let isValid = true;
+      
+      // Reset errors
+      document.getElementById('loginEmailError').style.display = 'none';
+      document.getElementById('loginPasswordError').style.display = 'none';
+      document.getElementById('loginEmail').classList.remove('error');
+      document.getElementById('loginPassword').classList.remove('error');
+      
+      // Validate email
+      if (!email || !Utils.validateEmail(email)) {
+        document.getElementById('loginEmailError').style.display = 'block';
+        document.getElementById('loginEmail').classList.add('error');
+        isValid = false;
+      }
+      
+      // Validate password
+      if (!password) {
+        document.getElementById('loginPasswordError').style.display = 'block';
+        document.getElementById('loginPassword').classList.add('error');
+        isValid = false;
+      }
+      
+      return isValid;
+    }
+
+    function validateRegistrationForm() {
+      const name = document.getElementById('registerName').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const phone = document.getElementById('registerPhone').value.trim();
+      const password = document.getElementById('registerPassword').value;
+      const confirmPassword = document.getElementById('registerConfirmPassword').value;
+      const role = document.getElementById('userRole').value;
+      let isValid = true;
+      
+      // Reset errors
+      document.querySelectorAll('.error-message').forEach(error => {
+        error.style.display = 'none';
+      });
+      document.querySelectorAll('.form-control').forEach(input => {
+        input.classList.remove('error');
+      });
+      
+      // Validate name
+      if (!name || name.length < 2) {
+        document.getElementById('registerNameError').textContent = 'Full name must be at least 2 characters';
+        document.getElementById('registerNameError').style.display = 'block';
+        document.getElementById('registerName').classList.add('error');
+        isValid = false;
+      }
+      
+      // Validate email
+      if (!email || !Utils.validateEmail(email)) {
+        document.getElementById('registerEmailError').style.display = 'block';
+        document.getElementById('registerEmail').classList.add('error');
+        isValid = false;
+      }
+      
+      // Validate phone
+      const formattedPhone = Utils.formatPhone(phone);
+      if (!phone || !Utils.validatePhone(phone)) {
+        document.getElementById('registerPhoneError').style.display = 'block';
+        document.getElementById('registerPhone').classList.add('error');
+        isValid = false;
+      }
+      
+      // Validate password
+      if (!password || password.length < 6) {
+        document.getElementById('registerPasswordError').style.display = 'block';
+        document.getElementById('registerPassword').classList.add('error');
+        isValid = false;
+      }
+      
+      // Validate confirm password
+      if (!confirmPassword || password !== confirmPassword) {
+        document.getElementById('registerConfirmPasswordError').style.display = 'block';
+        document.getElementById('registerConfirmPassword').classList.add('error');
+        isValid = false;
+      }
+      
+      // Role-specific validation
+      if (role === 'garage_owner') {
+        const garageName = document.getElementById('garageName').value.trim();
+        const garageLocation = document.getElementById('garageLocation').value.trim();
+        
+        if (!garageName || garageName.length < 2) {
+          document.getElementById('garageNameError').textContent = 'Garage name must be at least 2 characters';
+          document.getElementById('garageNameError').style.display = 'block';
+          document.getElementById('garageName').classList.add('error');
+          isValid = false;
+        }
+        
+        if (!garageLocation || garageLocation.length < 2) {
+          document.getElementById('garageLocationError').textContent = 'Garage location is required';
+          document.getElementById('garageLocationError').style.display = 'block';
+          document.getElementById('garageLocation').classList.add('error');
+          isValid = false;
+        }
+      }
+      
+      return isValid;
+    }
+
+    // Real-time validation setup
+    function setupRealTimeValidation() {
+      // Phone validation
+      const phoneInput = document.getElementById('registerPhone');
+      if (phoneInput) {
+        phoneInput.addEventListener('input', function() {
+          const phone = this.value.trim();
+          const isValid = Utils.validatePhone(phone);
+          
+          if (phone && isValid) {
+            this.classList.remove('error');
+            this.classList.add('success');
+            document.getElementById('phoneValid').style.display = 'block';
+            document.getElementById('registerPhoneError').style.display = 'none';
+          } else if (phone && !isValid) {
+            this.classList.add('error');
+            this.classList.remove('success');
+            document.getElementById('phoneValid').style.display = 'none';
+          } else {
+            this.classList.remove('error', 'success');
+            document.getElementById('phoneValid').style.display = 'none';
+          }
+        });
+      }
+      
+      // Password confirmation
+      const passwordInput = document.getElementById('registerPassword');
+      const confirmPasswordInput = document.getElementById('registerConfirmPassword');
+      
+      if (passwordInput && confirmPasswordInput) {
+        confirmPasswordInput.addEventListener('input', function() {
+          const password = passwordInput.value;
+          const confirmPassword = this.value;
+          
+          if (confirmPassword && password === confirmPassword) {
+            this.classList.remove('error');
+            this.classList.add('success');
+            document.getElementById('passwordMatch').style.display = 'block';
+            document.getElementById('registerConfirmPasswordError').style.display = 'none';
+          } else if (confirmPassword && password !== confirmPassword) {
+            this.classList.add('error');
+            this.classList.remove('success');
+            document.getElementById('passwordMatch').style.display = 'none';
+          } else {
+            this.classList.remove('error', 'success');
+            document.getElementById('passwordMatch').style.display = 'none';
+          }
+        });
+      }
+    }
+
+    // Clear form errors
+    function clearFormErrors() {
+      document.querySelectorAll('.error-message').forEach(error => {
+        error.style.display = 'none';
+      });
+      document.querySelectorAll('.success-message').forEach(msg => {
+        msg.style.display = 'none';
+      });
+      document.querySelectorAll('.form-control').forEach(input => {
+        input.classList.remove('error', 'success');
+      });
+    }
+
+   async function handleLogin(e) {
+  e.preventDefault();
+  
+  if (!validateLoginForm()) return;
+  
+  const submitBtn = document.getElementById('loginSubmitBtn');
+  Utils.setButtonLoading(submitBtn, true);
+  
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  
+  try {
+    // Call PHP API for login
+    const result = await ApiService.login(email, password);
+    
+    if (result.success) {
+      // Store user in localStorage
+      const userData = {
+        id: result.user.id,
+        name: result.user.name,
+        email: result.user.email,
+        phone: result.user.phone,
+        role: result.user.role,
+        garage_name: result.user.garage_name || null,
+        garage_location: result.user.garage_location || null
+      };
+      
+      localStorage.setItem('currentUser', JSON.stringify(userData));
+      localStorage.setItem('token', result.token || '');
+      AppState.currentUser = userData;
+      
+      closeModal();
+      Utils.showToast(result.message || 'Login successful! Redirecting to dashboard...', 'success');
+      
+      // REDIRECT TO DASHBOARD AFTER 1 SECOND
+      setTimeout(() => {
+        if (userData.role === 'garage_owner') {
+          window.location.href = 'garage-dashboard.html';
+        } else {
+          window.location.href = 'customer-dashboard.html';
+        }
+      }, 1000);
+      
+    } else {
+      Utils.showToast(result.error || result.message || 'Invalid email or password', 'error');
+    }
+  } catch (error) {
+    console.error('Login error:', error);
+    Utils.showToast('Login failed. Please check your connection.', 'error');
+  } finally {
+    Utils.setButtonLoading(submitBtn, false);
+  }
+}
+
+    async function handleRegistration(e) {
+  e.preventDefault();
+  
+  if (!validateRegistrationForm()) return;
+  
+  const submitBtn = document.getElementById('registerSubmitBtn');
+  Utils.setButtonLoading(submitBtn, true);
+  
+  const userData = {
+    name: document.getElementById('registerName').value.trim(),
+    email: document.getElementById('registerEmail').value.trim(),
+    phone: Utils.formatPhone(document.getElementById('registerPhone').value.trim()),
+    password: document.getElementById('registerPassword').value,
+    role: document.getElementById('userRole').value
+  };
+  
+  // Add garage info if garage owner
+  if (userData.role === 'garage_owner') {
+    userData.garage_name = document.getElementById('garageName').value.trim();
+    userData.garage_location = document.getElementById('garageLocation').value.trim();
+  }
+  
+  try {
+    // Call PHP API for registration
+    const result = await ApiService.register(userData);
+    
+    if (result.success) {
+      // Store user immediately after registration
+      const registeredUser = {
+        id: result.user.id,
+        name: result.user.name,
+        email: result.user.email,
+        phone: result.user.phone,
+        role: result.user.role,
+        garage_name: result.user.garage_name || null,
+        garage_location: result.user.garage_location || null
+      };
+      
+      localStorage.setItem('currentUser', JSON.stringify(registeredUser));
+      AppState.currentUser = registeredUser;
+      
+      closeModal();
+      Utils.showToast(result.message || 'Registration successful! Redirecting to dashboard...', 'success');
+      
+      // Auto-login after successful registration
+      const loginResult = await ApiService.login(registeredUser.email, document.getElementById('registerPassword').value);
+      
+      if (loginResult.success) {
+        localStorage.setItem('token', loginResult.token || '');
+        
+        // REDIRECT TO DASHBOARD AFTER 1 SECONDS
+        setTimeout(() => {
+          if (registeredUser.role === 'garage_owner') {
+            window.location.href = 'garage-dashboard.html';
+          } else {
+            window.location.href = 'customer-dashboard.html';
+          }
+        }, 2000);
+      }
+    } else {
+      Utils.showToast(result.error || result.message || 'Registration failed. Please try again.', 'error');
+    }
+  } catch (error) {
+    console.error('Registration error:', error);
+    Utils.showToast('Registration failed. Please check your connection.', 'error');
+  } finally {
+    Utils.setButtonLoading(submitBtn, false);
+  }
+}
+
+    function handleLogout() {
+      localStorage.removeItem('currentUser');
+      localStorage.removeItem('token');
+      AppState.currentUser = null;
+      updateUserInterface();
+      Utils.showToast('You have been logged out successfully.', 'info');
+      
+      // Show login button again
+      DOM.loginBtn.style.display = 'flex';
+      DOM.registerBtn.style.display = 'flex';
+    }
+
+    // Garage Functions
+    async function renderGarages() {
+      DOM.garagesGrid.innerHTML = '<div class="loading">Loading featured garages...</div>';
+      
+      try {
+        const result = await ApiService.getGarages();
+        
+        if (result.success && result.data && result.data.length > 0) {
+          DOM.garagesGrid.innerHTML = '';
+          result.data.forEach(garage => {
+            const garageCard = createGarageCard(garage);
+            DOM.garagesGrid.appendChild(garageCard);
+          });
+          
+          // Update stats
+          updateStats(result.data.length);
+        } else {
+          // Fallback to hardcoded data if API fails
+          renderHardcodedGarages();
+        }
+      } catch (error) {
+        console.error('Error loading garages:', error);
+        renderHardcodedGarages();
+      }
+    }
+
+    function renderHardcodedGarages() {
+      DOM.garagesGrid.innerHTML = '';
+      
+      // Hardcoded garage data (fallback)
+      const hardcodedGarages = [
+        {
+          id: 1,
+          name: "Nairobi Auto Experts",
+          location: "Westlands, Nairobi",
+          rating: 4.5,
+          reviews: 128,
+          image_url: "https://images.pexels.com/photos/13065690/pexels-photo-13065690.jpeg",
+          description: "Professional automotive services with over 10 years of experience.",
+          phone: "+254 712 345 678",
+          is_featured: true
+        },
+        {
+          id: 2,
+          name: "Mombasa Road Mechanics",
+          location: "Mombasa Road, Nairobi",
+          rating: 4.0,
+          reviews: 95,
+          image_url: "https://images.pexels.com/photos/4489794/pexels-photo-4489794.jpeg",
+          description: "Full-service garage offering comprehensive automotive repairs.",
+          phone: "+254 723 456 789",
+          is_featured: true
+        },
+        {
+          id: 3,
+          name: "Karen Auto Services",
+          location: "Karen, Nairobi",
+          rating: 4.8,
+          reviews: 203,
+          image_url: "https://images.pexels.com/photos/4489704/pexels-photo-4489704.jpeg",
+          description: "Premium automotive services for luxury and classic vehicles.",
+          phone: "+254 734 567 890",
+          is_featured: true
+        }
+      ];
+      
+      hardcodedGarages.forEach(garage => {
+        const garageCard = createGarageCard(garage);
+        DOM.garagesGrid.appendChild(garageCard);
+      });
+      
+      updateStats(hardcodedGarages.length);
+    }
+
+    function createGarageCard(garage) {
+      const card = document.createElement('div');
+      card.className = 'garage-card';
+      card.setAttribute('data-garage-id', garage.id);
+      
+      const badge = garage.is_featured ? '<div class="garage-badge">Featured</div>' : '';
+      const imageUrl = garage.image_url || 'https://images.unsplash.com/photo-1621461133947-f63381c2f7f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+      
+      card.innerHTML = `
+        <div class="garage-image" style="background-image: url('${imageUrl}')">
+          ${badge}
+        </div>
+        <div class="garage-content">
+          <h3 class="garage-name">${garage.name}</h3>
+          <div class="garage-location">
+            <i class="fa fa-map-marker-alt"></i>
+            <span>${garage.location}</span>
+          </div>
+          <div class="garage-rating">
+            <div class="stars">${Utils.generateStars(garage.rating)}</div>
+            <span class="rating-value">${garage.rating.toFixed(1)}</span>
+            <span class="reviews">(${garage.reviews} reviews)</span>
+          </div>
+          <p class="garage-description">${garage.description}</p>
+          <div class="garage-info">
+            <p><i class="fa fa-phone"></i> ${garage.phone}</p>
+          </div>
+          <div class="garage-actions">
+            ${AppState.currentUser ? 
+              `<button class="btn primary small view-services" data-garage-id="${garage.id}">
+                <i class="fa fa-eye"></i> View Services
+              </button>
+              <button class="btn outline small book-now" data-garage-id="${garage.id}">
+                <i class="fa fa-calendar"></i> Book Now
+              </button>` :
+              `<button class="btn primary small login-to-book" data-garage-id="${garage.id}">
+                <i class="fa fa-sign-in-alt"></i> Login to Book
+              </button>`
+            }
+          </div>
+        </div>
+      `;
+      
+      // Add event listeners
+      const viewServicesBtn = card.querySelector('.view-services');
+      const bookNowBtn = card.querySelector('.book-now');
+      const loginToBookBtn = card.querySelector('.login-to-book');
+      
+      if (viewServicesBtn) {
+        viewServicesBtn.addEventListener('click', () => showServicesModal(garage.id));
+      }
+      
+      if (bookNowBtn) {
+        bookNowBtn.addEventListener('click', () => initiateBooking(garage.id));
+      }
+      
+      if (loginToBookBtn) {
+        loginToBookBtn.addEventListener('click', () => {
+          openModal(DOM.loginModal);
+          Utils.showToast('Please login to book services', 'info');
+        });
+      }
+      
+      return card;
+    }
+
+    async function showServicesModal(garageId) {
+      const modalTitle = document.getElementById('serviceModalTitle');
+      const modalContent = document.getElementById('serviceModalContent');
+      
+      modalContent.innerHTML = '<div class="loading">Loading services...</div>';
+      openModal(DOM.serviceModal);
+      
+      try {
+        const result = await ApiService.getServices(garageId);
+        
+        if (result.success && result.data && result.data.length > 0) {
+          let servicesHTML = '<div class="service-list">';
+          
+          result.data.forEach(service => {
+            servicesHTML += `
+              <div class="service-item">
+                <div class="service-info">
+                  <h4>${service.name}</h4>
+                  <p>${service.description || 'Professional automotive service'}</p>
+                  <p><small><i class="fa fa-clock"></i> Duration: ${service.duration || '1-2 hours'}</small></p>
+                </div>
+                <div class="service-price">
+                  KES ${parseInt(service.price).toLocaleString()}
+                </div>
+              </div>
+            `;
+          });
+          
+          servicesHTML += '</div>';
+          
+          // Add booking button
+          servicesHTML += `
+            <div style="text-align: center; margin-top: 30px;">
+              <button class="btn primary large" id="bookFromServices" data-garage-id="${garageId}">
+                <i class="fa fa-calendar-check"></i> Book a Service
+              </button>
+            </div>
+          `;
+          
+          modalContent.innerHTML = servicesHTML;
+          
+          // Get garage name for modal title (simplified)
+          modalTitle.textContent = 'Available Services';
+          
+          // Add event listener to booking button
+          document.getElementById('bookFromServices').addEventListener('click', () => {
+            closeModal();
+            initiateBooking(garageId);
+          });
+        } else {
+          modalContent.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+              <i class="fas fa-tools" style="font-size: 3rem; color: var(--secondary); margin-bottom: 20px;"></i>
+              <p>No services available for this garage at the moment.</p>
+              <p style="font-size: 0.9rem; color: var(--secondary);">Please check back later or contact the garage directly.</p>
+            </div>
+          `;
+          modalTitle.textContent = 'Services';
+        }
+      } catch (error) {
+        modalContent.innerHTML = `
+          <div style="text-align: center; padding: 40px;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: var(--warning); margin-bottom: 20px;"></i>
+            <p>Error loading services. Please try again.</p>
+            <button class="btn outline small" onclick="showServicesModal(${garageId})" style="margin-top: 20px;">
+              <i class="fa fa-redo"></i> Retry
+            </button>
+          </div>
+        `;
+        modalTitle.textContent = 'Error';
+      }
+    }
+
+    async function initiateBooking(garageId) {
+      if (!AppState.currentUser) {
+        openModal(DOM.loginModal);
+        Utils.showToast('Please login to book services', 'info');
+        return;
+      }
+      
+      // Show booking initiation message
+      Utils.showToast('Preparing booking form...', 'info');
+      
+      // In a full implementation, you would show a booking form here
+      // For now, show a success message
+      setTimeout(() => {
+        Utils.showToast('Booking system will open in the dashboard', 'success');
+        
+        // Redirect to appropriate dashboard for booking
+        setTimeout(() => {
+          if (AppState.currentUser.role === 'customer') {
+            window.location.href = 'customer-dashboard.html?book=true&garage=' + garageId;
+          }
+        }, 1500);
+      }, 1000);
+    }
+
+
+  // Dashboard Functions
+function renderDashboard(user) {
+  const dash = document.getElementById('userDashboard');
+  const main = document.getElementById('main');
+  const greeting = document.getElementById('dashboardGreeting');
+  const roleEl = document.getElementById('dashboardRole');
+  const content = document.getElementById('dashboardContent');
+  const goFull = document.getElementById('goToFullDashboard');
+
+  // Hide public main content and show dashboard section
+  main.style.display = 'none';
+  dash.style.display = 'block';
+
+  // Format greeting based on time of day
+  const hour = new Date().getHours();
+  let timeGreeting = 'Good ';
+  if (hour < 12) timeGreeting += 'morning';
+  else if (hour < 18) timeGreeting += 'afternoon';
+  else timeGreeting += 'evening';
+  
+  greeting.textContent = `${timeGreeting}, ${user.name}`;
+  roleEl.textContent = user.role === 'garage_owner' ? 'Garage Owner' : 'Customer';
+
+  // Show link to the full dedicated dashboard
+  goFull.style.display = 'inline-block';
+  goFull.innerHTML = user.role === 'garage_owner' 
+    ? '<i class="fa fa-tachometer-alt"></i> Open Garage Dashboard' 
+    : '<i class="fa fa-tachometer-alt"></i> Open Customer Dashboard';
+  
+  goFull.onclick = () => {
+    window.location.href = user.role === 'garage_owner' ? 'garage-dashboard.html' : 'customer-dashboard.html';
+  };
+
+  // Minimal role-specific content
+  if (user.role === 'garage_owner') {
+    content.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 8px; color: var(--primary);">Garage Owner Dashboard</h3>
+        <p class="small">Manage your garage services and view bookings.</p>
+        <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+          <button id="ownerManageServices" class="btn primary">
+            <i class="fa fa-tools"></i> Manage Services
+          </button>
+          <button id="ownerViewBookings" class="btn outline">
+            <i class="fa fa-calendar-alt"></i> View Bookings
+          </button>
+          <button id="ownerAnalytics" class="btn outline">
+            <i class="fa fa-chart-line"></i> Analytics
+          </button>
+        </div>
+        <div style="margin-top:30px;padding-top:20px;border-top:1px solid rgba(124,58,237,0.1);">
+          <h4 style="margin-bottom:12px;">Quick Links</h4>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="garage-dashboard.html" class="btn primary small">
+              <i class="fa fa-external-link-alt"></i> Go to Full Dashboard
+            </a>
+            <button class="btn outline small" onclick="showServicesModal(1)">
+              <i class="fa fa-eye"></i> View Services
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('ownerManageServices').addEventListener('click', () => {
+      window.location.href = 'garage-dashboard.html';
+    });
+    document.getElementById('ownerViewBookings').addEventListener('click', () => {
+      window.location.href = 'garage-dashboard.html#bookings';
+    });
+    document.getElementById('ownerAnalytics').addEventListener('click', () => {
+      Utils.showToast('Analytics feature coming soon!', 'info');
+    });
+  } else {
+    content.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 8px; color: var(--primary);">Customer Dashboard</h3>
+        <p class="small">Manage your bookings and browse services.</p>
+        <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+          <button id="custViewServices" class="btn primary">
+            <i class="fa fa-search"></i> Browse Services
+          </button>
+          <button id="custBookings" class="btn outline">
+            <i class="fa fa-history"></i> My Bookings
+          </button>
+          <button id="custVehicles" class="btn outline">
+            <i class="fa fa-car"></i> My Vehicles
+          </button>
+        </div>
+        <div style="margin-top:30px;padding-top:20px;border-top:1px solid rgba(124,58,237,0.1);">
+          <h4 style="margin-bottom:12px;">Quick Actions</h4>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="customer-dashboard.html" class="btn primary small">
+              <i class="fa fa-external-link-alt"></i> Go to Full Dashboard
+            </a>
+            <button class="btn outline small" onclick="scrollToFeaturedGarages()">
+              <i class="fa fa-star"></i> View Featured Garages
+            </button>
+            <button class="btn outline small" onclick="showServicesModal(1)">
+              <i class="fa fa-tools"></i> View Services
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('custViewServices').addEventListener('click', () => {
+      document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('custBookings').addEventListener('click', () => {
+      window.location.href = 'customer-dashboard.html#bookings';
+    });
+    document.getElementById('custVehicles').addEventListener('click', () => {
+      Utils.showToast('Vehicle management coming soon!', 'info');
+    });
+  }
+}
+
+   // Update user interface
+function updateUserInterface() {
+  const main = document.getElementById('main');
+  const dash = document.getElementById('userDashboard');
+
+  if (AppState.currentUser) {
+    DOM.userName.textContent = AppState.currentUser.name;
+    DOM.userInitials.textContent = Utils.getInitials(AppState.currentUser.name);
+    DOM.userRoleBadge.textContent = AppState.currentUser.role === 'garage_owner' ? 'Garage Owner' : 'Customer';
+    DOM.userProfile.classList.add('active');
+    DOM.loginBtn.style.display = 'none';
+    DOM.registerBtn.style.display = 'none';
+
+    // ADD DASHBOARD LINKS TO NAVIGATION
+    addDashboardLinks();
+    
+    // Show in-place dashboard
+    main.style.display = 'none';
+    dash.style.display = 'block';
+    renderDashboard(AppState.currentUser);
+  } else {
+    DOM.userProfile.classList.remove('active');
+    DOM.loginBtn.style.display = 'flex';
+    DOM.registerBtn.style.display = 'flex';
+    
+    // REMOVE DASHBOARD LINKS
+    removeDashboardLinks();
+
+    // Show home content and hide dashboard
+    main.style.display = 'block';
+    dash.style.display = 'none';
+  }
+}
+    // Initialize application
+    async function initApp() {
+      // Check if user is logged in
+      const storedUser = localStorage.getItem('currentUser');
+      if (storedUser) {
+        try {
+          AppState.currentUser = JSON.parse(storedUser);
+          console.log('Loaded user from storage:', AppState.currentUser);
+        } catch (e) {
+          console.error('Error parsing stored user:', e);
+          localStorage.removeItem('currentUser');
+        }
+      }
+
+      // Check URL parameters for force home
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('forceHome') && AppState.currentUser) {
+        AppState.currentUser = null;
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('token');
+      }
+
+      // Initialize event listeners
+      initEventListeners();
+      
+      // Load garages
+      await renderGarages();
+      
+      // Update UI based on auth state
+      updateUserInterface();
+      
+      // Add subtle animation to hero section
+      setTimeout(() => {
+        document.querySelector('.hero').style.opacity = '1';
+      }, 100);
+    }
+
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      
+      // Add animation to elements on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+      
+      // Observe all cards and sections
+      document.querySelectorAll('.garage-card, .service-card, .testimonial').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(el);
+      });
+    });
+
+    // Add dashboard links to navigation
+function addDashboardLinks() {
+  const navList = document.querySelector('.nav-list');
+  
+  // Check if dashboard link already exists
+  if (!document.querySelector('.dashboard-nav-link')) {
+    const user = AppState.currentUser;
+    const dashboardText = user.role === 'garage_owner' ? 'Garage Dashboard' : 'Customer Dashboard';
+    const dashboardHref = user.role === 'garage_owner' ? 'garage-dashboard.html' : 'customer-dashboard.html';
+    
+    const dashboardLi = document.createElement('li');
+    dashboardLi.innerHTML = `
+      <a href="${dashboardHref}" class="nav-link dashboard-nav-link" style="color: var(--primary); font-weight: 700;">
+        <i class="fa fa-tachometer-alt"></i> ${dashboardText}
+      </a>
+    `;
+    
+    // Insert dashboard link after About link
+    const aboutLink = document.querySelector('a[href="#about"]');
+    if (aboutLink && aboutLink.parentElement) {
+      aboutLink.parentElement.parentNode.insertBefore(dashboardLi, aboutLink.parentElement.nextSibling);
+    } else {
+      // Fallback: add to the end
+      navList.appendChild(dashboardLi);
+    }
+  }
+}
+
+// Email service functions
+async function sendEmailNotification(template, bookingData, recipientEmail = null) {
+    try {
+        // Use recipient email or customer email
+        const toEmail = recipientEmail || appState.user?.email;
+        
+        if (!toEmail) {
+            console.error('No email address found');
+            return false;
+        }
+        
+        // For demo/testing, use a mock function
+        if (window.location.hostname === 'localhost' || !window.location.hostname) {
+            return sendMockEmail(template, bookingData, toEmail);
+        }
+        
+        // For production, use your backend/function
+        const response = await fetch('/.netlify/functions/send-email', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                to: toEmail,
+                template: template,
+                data: {
+                    customerName: appState.user?.name || 'Customer',
+                    customerEmail: appState.user?.email,
+                    customerPhone: appState.user?.phone,
+                    ...bookingData
+                }
+            })
+        });
+        
+        if (response.ok) {
+            console.log(`${template} email sent successfully`);
+            return true;
+        } else {
+            console.error('Failed to send email:', await response.text());
+            return false;
+        }
+        
+    } catch (error) {
+        console.error('Error sending email:', error);
+        // Fall back to mock email
+        return sendMockEmail(template, bookingData, recipientEmail);
+    }
+}
+
+function sendMockEmail(template, bookingData, toEmail) {
+    console.log('Mock email sent:', {
+        template,
+        to: toEmail,
+        data: bookingData
+    });
+    
+    // Show a notification to user
+    const emailTemplates = {
+        'booking_created': {
+            title: 'Booking Request Sent',
+            message: 'A confirmation email has been sent to your inbox.'
+        },
+        'booking_confirmed': {
+            title: 'Booking Confirmed!',
+            message: 'Check your email for booking confirmation details.'
+        },
+        'booking_completed': {
+            title: 'Service Completed',
+            message: 'Completion email sent to your inbox.'
+        }
+    };
+    
+    const templateInfo = emailTemplates[template] || {
+        title: 'Notification Sent',
+        message: 'Email notification has been sent.'
+    };
+    
+    showToast(`${templateInfo.title} - ${templateInfo.message}`, 'success');
+    
+    return true; // Always return true for mock
+}
+
+// Function to send email to garage owner
+async function notifyGarageOwner(bookingData, garageEmail) {
+    if (!garageEmail) {
+        console.log('No garage email found');
+        return false;
+    }
+    
+    try {
+        const response = await fetch('/.netlify/functions/send-email', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                to: garageEmail,
+                template: 'new_booking_for_garage',
+                subject: `New Booking: ${bookingData.serviceType}`,
+                data: {
+                    customerName: appState.user?.name || 'Customer',
+                    customerPhone: appState.user?.phone,
+                    ...bookingData
+                }
+            })
+        });
+        
+        return response.ok;
+    } catch (error) {
+        console.error('Error notifying garage:', error);
+        return false;
+    }
+}
+
+// Remove dashboard links from navigation
+function removeDashboardLinks() {
+  const dashboardLink = document.querySelector('.dashboard-nav-link');
+  if (dashboardLink && dashboardLink.parentElement) {
+    dashboardLink.parentElement.remove();
+  }
+}
+
+    // Make functions globally available
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.scrollToFeaturedGarages = scrollToFeaturedGarages;
+    window.scrollToServices = scrollToServices;
+    window.showServicesModal = showServicesModal;
+  </script>
+</body>
+</html>

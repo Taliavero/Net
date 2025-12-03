@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clemotor Auto - Customer Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --primary-light: #ede9fe;
+            --secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --dark-bg: #0f172a;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(139, 92, 246, 0.15);
+            --shadow-dark: 0 8px 30px rgba(0, 0, 0, 0.3);
+            --accent: #c4b5fd;
+            --text-primary: #334155;
+            --text-secondary: #64748b;
+            --bg-primary: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-sidebar: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            --border-color: #e2e8f0;
+            --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header-main {
+            background: var(--gradient-primary);
+            padding: 15px 0;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            padding: 30px 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-sidebar);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .user-profile {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-profile .user-avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: var(--gradient-primary);
+            font-size: 1.8rem;
+        }
+
+        .user-profile h3 {
+            color: white;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .user-profile p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .logout-btn {
+            width: 100%;
+            margin-top: 20px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .content-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Page Styles */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Page */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-color);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Vehicles Page */
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .vehicle-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .vehicle-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--border-color);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 25px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 18px 24px;
+            border-radius: var(--border-radius);
+            color: white;
+            z-index: 3000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateX(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .vehicles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-main">
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Clemotor Auto</h1>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="user-profile">
+                    <div class="user-avatar" id="profileAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 id="userName">Welcome!</h3>
+                    <p id="userEmail">customer@example.com</p>
+                </div>
+
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-page="dashboard">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="vehicles">
+                            <i class="fas fa-car"></i>
+                            <span>My Vehicles</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="bookings">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>My Bookings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="history">
+                            <i class="fas fa-history"></i>
+                            <span>Service History</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="garages">
+                            <i class="fas fa-warehouse"></i>
+                            <span>Find Garages</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="profile">
+                            <i class="fas fa-user-cog"></i>
+                            <span>My Profile</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <button class="btn logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <div class="page active" id="dashboardPage">
+                    <div class="content-header">
+                        <h2 id="dashboardTitle">Dashboard</h2>
+                        <button class="btn btn-primary" id="quickBookBtn">
+                            <i class="fas fa-plus"></i> Quick Book
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="vehicleCount">0</div>
+                            <div class="stat-label">Vehicles</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="upcomingBookingsCount">0</div>
+                            <div class="stat-label">Upcoming</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="completedBookingsCount">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="garagesNearbyCount">0</div>
+                            <div class="stat-label">Garages Nearby</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <h3 style="margin-bottom: 20px;">Quick Actions</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                            <button class="btn btn-primary" style="padding: 20px; text-align: left;" onclick="showPage('vehicles')">
+                                <i class="fas fa-car" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                <div style="font-size: 1.1rem; font-weight: 600;">Add Vehicle</div>
+                                <div style="font-size: 0.9rem; opacity: 0.9;">Add your first vehicle to get started</div>
+                            </button>
+                            <button class="btn btn-outline" style="padding: 20px; text-align: left;" onclick="showPage('garages')">
+                                <i class="fas fa-warehouse" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                <div style="font-size: 1.1rem; font-weight: 600;">Find Garages</div>
+                                <div style="font-size: 0.9rem; opacity: 0.9;">Search for garages near you</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Garage Owners -->
+                    <div style="margin-top: 50px;">
+                        <h2 style="margin-bottom: 20px;">Connected Garage Owners</h2>
+                        <div id="recentGarages" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                            <!-- Recent garages will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicles Page -->
+                <div class="page" id="vehiclesPage">
+                    <div class="content-header">
+                        <h2>My Vehicles</h2>
+                        <button class="btn btn-primary" id="addVehicleBtn">
+                            <i class="fas fa-plus"></i> Add Vehicle
+                        </button>
+                    </div>
+
+                    <div id="vehiclesList">
+                        <!-- Vehicles will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Bookings Page -->
+                <div class="page" id="bookingsPage">
+                    <div class="content-header">
+                        <h2>My Bookings</h2>
+                        <button class="btn btn-primary" onclick="openBookServiceModal()">
+                            <i class="fas fa-calendar-plus"></i> New Booking
+                        </button>
+                    </div>
+
+                    <div id="bookingsList">
+                        <!-- Bookings will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Service History Page -->
+                <div class="page" id="historyPage">
+                    <div class="content-header">
+                        <h2>Service History</h2>
+                    </div>
+
+                    <div id="historyList">
+                        <!-- Service history will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Find Garages Page -->
+                <div class="page" id="garagesPage">
+                    <div class="content-header">
+                        <h2>Find Professional Garages</h2>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="garageSearch" class="form-control" placeholder="Search garage names, locations, or services..." style="width: 300px;">
+                            <button class="btn btn-primary" id="searchGarageBtn">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 30px; background: var(--primary-light); padding: 20px; border-radius: var(--border-radius); border-left: 4px solid var(--primary);">
+                        <h3 style="margin-bottom: 10px; color: var(--primary);">
+                            <i class="fas fa-info-circle"></i> Connect with Real Garage Owners
+                        </h3>
+                        <p style="color: var(--text-secondary);">These are actual garage owners using Clemotor Auto to manage their businesses. Book with them for professional service.</p>
+                    </div>
+
+                    <div id="garagesList">
+                        <!-- Garages will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Profile Page -->
+                <div class="page" id="profilePage">
+                    <div class="content-header">
+                        <h2>My Profile</h2>
+                    </div>
+
+                    <div style="max-width: 600px;">
+                        <div class="form-group">
+                            <label class="form-label" for="profileFullName">Full Name</label>
+                            <input type="text" id="profileFullName" class="form-control" placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="profileEmail">Email Address</label>
+                            <input type="email" id="profileEmail" class="form-control" placeholder="your@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="profilePhone">Phone Number</label>
+                            <input type="tel" id="profilePhone" class="form-control" placeholder="+254 700 000 000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="profileAddress">Address</label>
+                            <input type="text" id="profileAddress" class="form-control" placeholder="Enter your address">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="profileCity">City</label>
+                            <input type="text" id="profileCity" class="form-control" placeholder="City">
+                        </div>
+                        
+                        <button class="btn btn-primary" id="saveProfileBtn" style="margin-top: 20px;">
+                            <i class="fas fa-save"></i> Save Profile
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Vehicle Modal -->
+    <div class="modal" id="addVehicleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Vehicle</h3>
+                <button class="close-modal" id="closeVehicleModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="vehicleForm">
+                    <div class="form-group">
+                        <label class="form-label" for="vehicleMake">Make</label>
+                        <select id="vehicleMake" class="form-control" required>
+                            <option value="">Select make</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Nissan">Nissan</option>
+                            <option value="Mitsubishi">Mitsubishi</option>
+                            <option value="Mercedes">Mercedes</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Subaru">Subaru</option>
+                            <option value="Honda">Honda</option>
+                            <option value="Mazda">Mazda</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="vehicleModel">Model</label>
+                        <input type="text" id="vehicleModel" class="form-control" placeholder="e.g., RAV4, Corolla" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="vehicleYear">Year</label>
+                        <input type="number" id="vehicleYear" class="form-control" min="1990" max="2024" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="licensePlate">License Plate</label>
+                        <input type="text" id="licensePlate" class="form-control" placeholder="e.g., KDA 123A" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="vehicleColor">Color</label>
+                        <input type="text" id="vehicleColor" class="form-control" placeholder="Color">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+                            <i class="fas fa-car"></i> Add Vehicle
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Service Modal -->
+    <div class="modal" id="bookServiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Book Service</h3>
+                <button class="close-modal" id="closeBookModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="bookServiceForm">
+                    <div class="form-group">
+                        <label class="form-label" for="bookVehicle">Select Vehicle</label>
+                        <select id="bookVehicle" class="form-control" required>
+                            <option value="">Choose vehicle</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="bookGarage">Select Garage</label>
+                        <select id="bookGarage" class="form-control" required>
+                            <option value="">Choose garage</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="bookService">Service Type</label>
+                        <select id="bookService" class="form-control" required>
+                            <option value="">Select service</option>
+                            <option value="oil_change">Oil Change</option>
+                            <option value="brake_service">Brake Service</option>
+                            <option value="ac_service">AC Service</option>
+                            <option value="full_service">Full Service</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="bookDate">Date</label>
+                        <input type="date" id="bookDate" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="bookTime">Time</label>
+                        <select id="bookTime" class="form-control" required>
+                            <option value="">Select time</option>
+                            <option value="08:00">08:00 AM</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">01:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+                            <i class="fas fa-calendar-check"></i> Book Service
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script>
+        // App State
+        const appState = {
+            user: null,
+            vehicles: [],
+            bookings: [],
+            garages: [],
+            currentPage: 'dashboard',
+            isFirstVisit: true
+        };
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Customer Dashboard Loading...');
+            
+            // Check for user
+            let userData = null;
+            
+            // Check main app user first
+            const mainAppUser = localStorage.getItem('currentUser');
+            if (mainAppUser) {
+                try {
+                    userData = JSON.parse(mainAppUser);
+                    console.log('Found user in main app storage:', userData);
+                    
+                    // Check if this is actually a customer
+                    if (userData.role === 'garage_owner') {
+                        showToast('Garage owners should use the garage dashboard', 'error');
+                        setTimeout(() => {
+                            window.location.href = 'garage-dashboard.html';
+                        }, 2000);
+                        return;
+                    }
+                } catch (e) {
+                    console.error('Error parsing user data:', e);
+                }
+            }
+            
+            // Check for customer-specific storage
+            if (!userData) {
+                const customerUser = localStorage.getItem('clemotor_user');
+                if (customerUser) {
+                    try {
+                        userData = JSON.parse(customerUser);
+                        console.log('Found user in customer storage:', userData);
+                    } catch (e) {
+                        console.error('Error parsing customer data:', e);
+                    }
+                }
+            }
+            
+            // If no user found, redirect to login
+            if (!userData) {
+                console.log('No user data found, redirecting to index.html');
+                showToast('Please login first', 'error');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+                return;
+            }
+            
+            // Set user in app state
+            appState.user = userData;
+            
+            // Check if first visit
+            const hasVisited = localStorage.getItem('clemotor_visited');
+            if (!hasVisited) {
+                appState.isFirstVisit = true;
+                localStorage.setItem('clemotor_visited', 'true');
+            } else {
+                appState.isFirstVisit = false;
+            }
+            
+            console.log('Loading customer data...');
+            loadUserData();
+            setupEventListeners();
+            showPage('dashboard');
+            loadGarages();
+            
+            // Welcome message
+            if (appState.user && appState.user.name) {
+                showToast(`Welcome ${appState.isFirstVisit ? 'to Clemotor Auto' : 'back'}, ${appState.user.name}!`, 'success');
+            }
+        });
+
+        function loadUserData() {
+    console.log('Loading user data...');
+    
+    // Load vehicles from localStorage
+    const savedVehicles = localStorage.getItem('clemotor_vehicles');
+    if (savedVehicles) {
+        try {
+            appState.vehicles = JSON.parse(savedVehicles);
+            console.log('Vehicles loaded:', appState.vehicles.length);
+        } catch (e) {
+            console.error('Error parsing vehicles:', e);
+            appState.vehicles = [];
+        }
+    }
+    
+    // Load bookings from localStorage
+    const savedBookings = localStorage.getItem('clemotor_bookings');
+    if (savedBookings) {
+        try {
+            appState.bookings = JSON.parse(savedBookings);
+            console.log('Bookings loaded:', appState.bookings.length);
+        } catch (e) {
+            console.error('Error parsing bookings:', e);
+            appState.bookings = [];
+        }
+    }
+
+    // Update UI with user data
+    updateUI();
+}
+             
+
+        function saveUserData() {
+            // Save user if it exists
+            if (appState.user) {
+                localStorage.setItem('clemotor_user', JSON.stringify(appState.user));
+            }
+            localStorage.setItem('clemotor_vehicles', JSON.stringify(appState.vehicles));
+            localStorage.setItem('clemotor_bookings', JSON.stringify(appState.bookings));
+        }
+
+        function updateUI() {
+            console.log('Updating UI with user:', appState.user);
+            
+            if (!appState.user) {
+                console.log('No user to update UI with');
+                return;
+            }
+            
+            // Update user info in sidebar
+            const userName = appState.user.name || appState.user.full_name || 'Customer';
+            const userEmail = appState.user.email || 'customer@example.com';
+            
+            document.getElementById('userName').textContent = userName;
+            document.getElementById('userEmail').textContent = userEmail;
+            
+            // Update avatar
+            const avatar = document.getElementById('userAvatar');
+            const profileAvatar = document.getElementById('profileAvatar');
+            if (userName) {
+                const initials = userName.split(' ').map(n => n[0]).join('').toUpperCase();
+                avatar.innerHTML = initials;
+                profileAvatar.innerHTML = initials;
+            }
+            
+            // Update profile form with actual user data
+            document.getElementById('profileFullName').value = userName || '';
+            document.getElementById('profileEmail').value = userEmail || '';
+            document.getElementById('profilePhone').value = appState.user.phone || '';
+            document.getElementById('profileAddress').value = appState.user.address || '';
+            document.getElementById('profileCity').value = appState.user.city || 'Nairobi';
+        }
+
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                });
+            });
+            
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    // Clear customer data only
+                    localStorage.removeItem('clemotor_user');
+                    localStorage.removeItem('clemotor_vehicles');
+                    localStorage.removeItem('clemotor_bookings');
+                    localStorage.removeItem('clemotor_visited');
+                    
+                    showToast('Logged out successfully', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                }
+            });
+            
+            // Quick book button
+            document.getElementById('quickBookBtn').addEventListener('click', openBookServiceModal);
+            
+            // Add vehicle button
+            document.getElementById('addVehicleBtn').addEventListener('click', function() {
+                document.getElementById('addVehicleModal').classList.add('active');
+            });
+            
+            // Modal close buttons
+            document.getElementById('closeVehicleModal').addEventListener('click', function() {
+                document.getElementById('addVehicleModal').classList.remove('active');
+                document.getElementById('vehicleForm').reset();
+            });
+            
+            document.getElementById('closeBookModal').addEventListener('click', function() {
+                document.getElementById('bookServiceModal').classList.remove('active');
+                document.getElementById('bookServiceForm').reset();
+            });
+            
+            // Forms
+            document.getElementById('vehicleForm').addEventListener('submit', handleAddVehicle);
+            document.getElementById('bookServiceForm').addEventListener('submit', handleBookService);
+            document.getElementById('saveProfileBtn').addEventListener('click', handleSaveProfile);
+            document.getElementById('searchGarageBtn').addEventListener('click', searchGarages);
+            
+            // Close modals on outside click
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.classList.remove('active');
+                    });
+                }
+            });
+        }
+
+        function showPage(pageName) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    
+    // Show selected page
+    const pageElement = document.getElementById(pageName + 'Page');
+    if (pageElement) {
+        pageElement.classList.add('active');
+    }
+    
+    // Update active nav link
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+    });
+    const activeLink = document.querySelector(`.nav-link[data-page="${pageName}"]`);
+    if (activeLink) {
+        activeLink.classList.add('active');
+    }
+    
+    // Update page title
+    const pageTitle = document.querySelector('.main-content .content-header h2');
+    if (pageTitle) {
+        switch(pageName) {
+            case 'dashboard':
+                const firstName = appState.user?.name?.split(' ')[0] || 'Customer';
+                document.getElementById('dashboardTitle').textContent = `Welcome, ${firstName}!`;
+                
+                // Show welcome banner for new users on dashboard
+                if (appState.isFirstVisit) {
+                    document.getElementById('welcomeBanner').style.display = 'block';
+                } else {
+                    document.getElementById('welcomeBanner').style.display = 'none';
+                }
+                break;
+            case 'vehicles':
+                pageTitle.textContent = 'My Vehicles';
+                break;
+            case 'bookings':
+                pageTitle.textContent = 'My Bookings';
+                break;
+            case 'history':
+                pageTitle.textContent = 'Service History';
+                break;
+            case 'garages':
+                pageTitle.textContent = 'Find Garages';
+                break;
+            case 'profile':
+                pageTitle.textContent = 'My Profile';
+                break;
+        }
+    }
+    
+    // Load page content
+    switch(pageName) {
+        case 'vehicles':
+            loadVehiclesPage();
+            break;
+        case 'bookings':
+            loadBookingsPage();
+            break;
+        case 'history':
+            loadHistoryPage();
+            break;
+        case 'garages':
+            loadGaragesPage();
+            break;
+        case 'dashboard':
+            updateDashboard();
+            break;
+    }
+    
+    appState.currentPage = pageName;
+}
+
+       function updateDashboard() {
+    if (!appState.user) return;
+    
+    // Update stats - new users always start at 0
+    document.getElementById('vehicleCount').textContent = appState.vehicles.length;
+    
+    // For new users, ensure bookings count is 0
+    if (appState.isFirstVisit) {
+        // Clear any existing bookings for new users
+        appState.bookings = [];
+        localStorage.setItem('clemotor_bookings', JSON.stringify([]));
+        
+        document.getElementById('upcomingBookingsCount').textContent = '0';
+        document.getElementById('completedBookingsCount').textContent = '0';
+    } else {
+        // For returning users, show actual counts
+        document.getElementById('upcomingBookingsCount').textContent = 
+            appState.bookings.filter(b => ['pending', 'confirmed'].includes(b.status)).length;
+        document.getElementById('completedBookingsCount').textContent = 
+            appState.bookings.filter(b => b.status === 'completed').length;
+    }
+    
+    document.getElementById('garagesNearbyCount').textContent = appState.garages.length;
+    
+    // Load recent garages
+    loadRecentGarages();
+}
+
+// Also update the initialization to better track first visits:
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Customer Dashboard Loading...');
+    
+    // Check for user
+    let userData = null;
+    
+    // Check main app user first
+    const mainAppUser = localStorage.getItem('currentUser');
+    if (mainAppUser) {
+        try {
+            userData = JSON.parse(mainAppUser);
+            console.log('Found user in main app storage:', userData);
+            
+            // Check if this is actually a customer
+            if (userData.role === 'garage_owner') {
+                showToast('Garage owners should use the garage dashboard', 'error');
+                setTimeout(() => {
+                    window.location.href = 'garage-dashboard.html';
+                }, 2000);
+                return;
+            }
+        } catch (e) {
+            console.error('Error parsing user data:', e);
+        }
+    }
+    
+    // Check for customer-specific storage
+    if (!userData) {
+        const customerUser = localStorage.getItem('clemotor_user');
+        if (customerUser) {
+            try {
+                userData = JSON.parse(customerUser);
+                console.log('Found user in customer storage:', userData);
+            } catch (e) {
+                console.error('Error parsing customer data:', e);
+            }
+        }
+    }
+    
+    // If no user found, redirect to login
+    if (!userData) {
+        console.log('No user data found, redirecting to index.html');
+        showToast('Please login first', 'error');
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 1500);
+        return;
+    }
+    
+    // Set user in app state
+    appState.user = userData;
+    
+    // Check if this is a first visit by checking multiple indicators
+    const hasVisited = localStorage.getItem('clemotor_visited');
+    const hasVehicles = localStorage.getItem('clemotor_vehicles');
+    const hasBookings = localStorage.getItem('clemotor_bookings');
+    
+    // If user has never visited AND has no vehicles AND no bookings, it's a first visit
+    if (!hasVisited && !hasVehicles && !hasBookings) {
+        appState.isFirstVisit = true;
+        localStorage.setItem('clemotor_visited', 'true');
+        
+        // Clear any potential demo data for new users
+        localStorage.removeItem('clemotor_bookings');
+        appState.bookings = [];
+        
+        console.log('First time user detected - starting fresh');
+    } else {
+        appState.isFirstVisit = false;
+        console.log('Returning user detected');
+    }
+    
+    console.log('Loading customer data...');
+    loadUserData();
+    setupEventListeners();
+    showPage('dashboard');
+    loadGarages();
+    
+    // Welcome message based on first visit
+    if (appState.user && appState.user.name) {
+        if (appState.isFirstVisit) {
+            showToast(`Welcome to Clemotor Auto, ${appState.user.name}!`, 'success');
+        } else {
+            showToast(`Welcome back, ${appState.user.name}!`, 'success');
+        }
+    }
+});
+
+        function loadRecentGarages() {
+            const recentGaragesContainer = document.getElementById('recentGarages');
+            const systemGarages = appState.garages.filter(g => g.isFromSystem).slice(0, 3);
+            
+            if (systemGarages.length === 0) {
+                recentGaragesContainer.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <i class="fas fa-warehouse"></i>
+                        <h3>No Connected Garages Yet</h3>
+                        <p>Garage owners will appear here once they register on Clemotor Auto</p>
+                        <button class="btn btn-primary" onclick="showPage('garages')" style="margin-top: 20px;">
+                            <i class="fas fa-search"></i> Explore Demo Garages
+                        </button>
+                    </div>
+                `;
+            } else {
+                recentGaragesContainer.innerHTML = systemGarages.map(garage => `
+                    <div class="vehicle-card" style="border-left: 4px solid var(--success);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                            <div>
+                                <h3 style="margin-bottom: 5px;">${garage.name}</h3>
+                                <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                                    <i class="fas fa-map-marker-alt"></i> ${garage.location}
+                                </div>
+                            </div>
+                            <span style="background: var(--success); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">
+                                <i class="fas fa-check-circle"></i> Connected
+                            </span>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px; color: var(--text-secondary); font-size: 0.9rem;">
+                            ${garage.description}
+                        </div>
+                        
+                        ${garage.services && garage.services.length > 0 ? `
+                            <div style="margin-bottom: 15px;">
+                                <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                                    ${garage.services.slice(0, 3).map(service => `
+                                        <span style="background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 12px; font-size: 0.75rem;">
+                                            ${service}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <button class="btn btn-primary" onclick="bookWithGarage('${garage.id}')" style="width: 100%;">
+                            <i class="fas fa-calendar-plus"></i> Book Service
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadVehiclesPage() {
+            const vehiclesList = document.getElementById('vehiclesList');
+            
+            if (appState.vehicles.length === 0) {
+                vehiclesList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-car"></i>
+                        <h3>No Vehicles Added</h3>
+                        <p>Add your first vehicle to start booking services</p>
+                        <button class="btn btn-primary" onclick="document.getElementById('addVehicleModal').classList.add('active')" style="margin-top: 20px;">
+                            <i class="fas fa-plus"></i> Add Vehicle
+                        </button>
+                    </div>
+                `;
+            } else {
+                vehiclesList.innerHTML = `
+                    <div class="vehicles-grid">
+                        ${appState.vehicles.map(vehicle => `
+                            <div class="vehicle-card">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                                    <div>
+                                        <h3 style="margin-bottom: 5px;">${vehicle.make} ${vehicle.model}</h3>
+                                        <p style="color: var(--text-secondary);">${vehicle.year} • ${vehicle.color}</p>
+                                    </div>
+                                    <span style="background: var(--primary-light); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.9rem;">
+                                        ${vehicle.licensePlate}
+                                    </span>
+                                </div>
+                                
+                                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                                    <button class="btn btn-primary" onclick="bookForVehicle('${vehicle.id}')">
+                                        <i class="fas fa-calendar-plus"></i> Book Service
+                                    </button>
+                                    <button class="btn btn-outline" onclick="editVehicle('${vehicle.id}')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" onclick="deleteVehicle('${vehicle.id}')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function loadBookingsPage() {
+            const bookingsList = document.getElementById('bookingsList');
+            
+            if (appState.bookings.length === 0) {
+                bookingsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>No Bookings Yet</h3>
+                        <p>Book your first service to get started</p>
+                        <button class="btn btn-primary" onclick="openBookServiceModal()" style="margin-top: 20px;">
+                            <i class="fas fa-calendar-plus"></i> Book Service
+                        </button>
+                    </div>
+                `;
+            } else {
+                bookingsList.innerHTML = `
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        ${appState.bookings.map(booking => `
+                            <div class="vehicle-card">
+                                <div style="display: flex; justify-content: space-between; align-items: start;">
+                                    <div>
+                                        <h4 style="margin-bottom: 5px;">${booking.service}</h4>
+                                        <div style="display: flex; gap: 15px; color: var(--text-secondary); font-size: 0.9rem;">
+                                            <span><i class="far fa-calendar"></i> ${booking.date}</span>
+                                            <span><i class="far fa-clock"></i> ${booking.time}</span>
+                                            <span><i class="fas fa-car"></i> ${booking.vehicle}</span>
+                                        </div>
+                                    </div>
+                                    <span style="background: ${getStatusColor(booking.status)}; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; text-transform: capitalize;">
+                                        ${booking.status}
+                                    </span>
+                                </div>
+                                
+                                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                                    <button class="btn btn-outline" onclick="viewBooking('${booking.id}')">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                    ${booking.status === 'pending' || booking.status === 'confirmed' ? `
+                                        <button class="btn btn-outline" onclick="cancelBooking('${booking.id}')">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function loadHistoryPage() {
+            const historyList = document.getElementById('historyList');
+            const completedBookings = appState.bookings.filter(b => b.status === 'completed');
+            
+            if (completedBookings.length === 0) {
+                historyList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <h3>No Service History</h3>
+                        <p>Your completed services will appear here</p>
+                    </div>
+                `;
+            } else {
+                historyList.innerHTML = `
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        ${completedBookings.map(booking => `
+                            <div class="vehicle-card">
+                                <div style="display: flex; justify-content: space-between; align-items: start;">
+                                    <div>
+                                        <h4 style="margin-bottom: 5px;">${booking.service}</h4>
+                                        <div style="display: flex; gap: 15px; color: var(--text-secondary); font-size: 0.9rem;">
+                                            <span><i class="far fa-calendar"></i> ${booking.date}</span>
+                                            <span><i class="fas fa-warehouse"></i> ${booking.garage}</span>
+                                            <span><i class="fas fa-car"></i> ${booking.vehicle}</span>
+                                        </div>
+                                        <div style="margin-top: 10px; color: var(--text-primary);">
+                                            Cost: <strong>KSh ${booking.price}</strong>
+                                        </div>
+                                    </div>
+                                    <span style="background: var(--success); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">
+                                        Completed
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function loadGaragesPage() {
+            const garagesList = document.getElementById('garagesList');
+            
+            if (appState.garages.length === 0) {
+                garagesList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-warehouse"></i>
+                        <h3>Loading Garages...</h3>
+                        <p>Searching for garages near you</p>
+                    </div>
+                `;
+            } else {
+                const systemGarages = appState.garages.filter(g => g.isFromSystem);
+                const demoGarages = appState.garages.filter(g => !g.isFromSystem);
+                
+                let html = '';
+                
+                // System garages section
+                if (systemGarages.length > 0) {
+                    html += `
+                        <div style="margin-bottom: 40px;">
+                            <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                                <span style="background: var(--success); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">${systemGarages.length}</span>
+                                Connected Garage Owners
+                            </h3>
+                            <div class="vehicles-grid">
+                                ${systemGarages.map(garage => createGarageCardHTML(garage)).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Demo garages section
+                if (demoGarages.length > 0) {
+                    html += `
+                        <div>
+                            <h3 style="margin-bottom: 20px; color: var(--text-secondary);">Demo Garages</h3>
+                            <div class="vehicles-grid">
+                                ${demoGarages.map(garage => createGarageCardHTML(garage)).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                garagesList.innerHTML = html;
+            }
+        }
+
+       // Update the garage card creation to show real garages
+function createGarageCardHTML(garage) {
+    return `
+        <div class="vehicle-card" style="${garage.isFromSystem ? 'border-left: 4px solid var(--success);' : ''}">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                <div>
+                    <h3 style="margin-bottom: 5px;">${garage.name}</h3>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                        <i class="fas fa-map-marker-alt"></i> ${garage.location}
+                        ${garage.distance ? ` • ${garage.distance} km away` : ''}
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: end; gap: 5px;">
+                    <div style="display: flex; align-items: center; gap: 5px; background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 20px;">
+                        <i class="fas fa-star"></i> ${garage.rating || 4.5}
+                    </div>
+                    ${garage.isFromSystem ? `
+                        <div style="display: flex; align-items: center; gap: 5px; background: var(--success); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem;">
+                            <i class="fas fa-check-circle"></i> Connected Garage
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 15px; color: var(--text-secondary); font-size: 0.9rem;">
+                ${garage.description}
+            </div>
+            
+            ${garage.services && garage.services.length > 0 ? `
+                <div style="margin-bottom: 15px;">
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 5px;">Services:</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                        ${garage.services.slice(0, 3).map(service => `
+                            <span style="background: var(--primary-light); color: var(--primary); padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">
+                                ${service}
+                            </span>
+                        `).join('')}
+                        ${garage.services.length > 3 ? `
+                            <span style="background: var(--border-color); color: var(--text-secondary); padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">
+                                +${garage.services.length - 3} more
+                            </span>
+                        ` : ''}
+                    </div>
+                </div>
+            ` : ''}
+            
+            ${garage.openingHours ? `
+                <div style="margin-bottom: 10px; color: var(--text-secondary); font-size: 0.85rem;">
+                    <i class="far fa-clock"></i> ${garage.openingHours.opening} - ${garage.openingHours.closing}
+                </div>
+            ` : ''}
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="bookWithGarage('${garage.id}')" style="flex: 1;">
+                    <i class="fas fa-calendar-plus"></i> Book Now
+                </button>
+                <button class="btn btn-outline" onclick="viewGarageDetails('${garage.id}')">
+                    <i class="fas fa-info-circle"></i> Details
+                </button>
+                ${garage.phone ? `
+                    <button class="btn btn-outline" onclick="callGarage('${garage.phone}')">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                ` : ''}
+            </div>
+        </div>
+    `;
+}
+
+
+        function loadGarages() {
+            // Clear existing garages
+            appState.garages = [];
+            
+            // Load garages from garage system first
+            loadGaragesFromGarageSystem();
+            
+            // Add demo garages if no system garages found
+            if (appState.garages.length === 0) {
+                appState.garages = [
+                    {
+                        id: 1,
+                        name: 'Nairobi Auto Experts',
+                        location: 'Westlands, Nairobi',
+                        rating: 4.8,
+                        description: 'Professional automotive services with certified mechanics. Specialized in all makes and models.',
+                        services: ['Oil Change', 'Brake Service', 'AC Service', 'Full Service'],
+                        isDemo: true
+                    },
+                    {
+                        id: 2,
+                        name: 'Mombasa Road Mechanics',
+                        location: 'Mombasa Road, Nairobi',
+                        rating: 4.5,
+                        description: '24/7 emergency services available. Certified mechanics for all car brands.',
+                        services: ['Tire Services', 'Electrical', 'AC Repair', 'Battery'],
+                        isDemo: true
+                    }
+                ];
+            }
+            
+            // Update UI
+            updateDashboard();
+            if (appState.currentPage === 'garages') {
+                loadGaragesPage();
+            }
+        }
+
+        function loadGaragesFromGarageSystem() {
+            try {
+                const garageData = localStorage.getItem('clemotor_garage');
+                const garageServices = localStorage.getItem('clemotor_garage_services');
+                
+                if (garageData) {
+                    const garage = JSON.parse(garageData);
+                    
+                    // Check if garage is active and complete
+                    if (garage.name && garage.city) {
+                        // Parse services
+                        let services = [];
+                        if (garageServices) {
+                            try {
+                                const servicesData = JSON.parse(garageServices);
+                                services = servicesData
+                                    .filter(s => s.isActive)
+                                    .map(s => s.name)
+                                    .slice(0, 5);
+                            } catch (e) {
+                                services = ['General Automotive Services'];
+                            }
+                        }
+                        
+                        // Create garage object for customer view
+                        const garageForCustomer = {
+                            id: `garage_${garage.id || Date.now()}`,
+                            name: garage.name,
+                            location: garage.city || 'Nairobi',
+                            address: garage.address || '',
+                            phone: garage.phone || '',
+                            email: garage.email || '',
+                            rating: 4.5,
+                            reviewCount: 0,
+                            services: services.length > 0 ? services : ['General Automotive Services'],
+                            description: garage.description || 'Professional automotive service center',
+                            mechanicsCount: 3,
+                            isVerified: true,
+                            isFromSystem: true
+                        };
+                        
+                        // Check if garage already exists
+                        const existingIndex = appState.garages.findIndex(g => g.name === garage.name);
+                        if (existingIndex === -1) {
+                            appState.garages.unshift(garageForCustomer);
+                            console.log('Added garage from system:', garage.name);
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading garages from system:', error);
+            }
+        }
+
+        function searchGarages() {
+            const query = document.getElementById('garageSearch').value.toLowerCase();
+            if (query) {
+                const filtered = appState.garages.filter(garage => 
+                    garage.name.toLowerCase().includes(query) || 
+                    garage.location.toLowerCase().includes(query) ||
+                    (garage.services && garage.services.some(service => 
+                        service.toLowerCase().includes(query)
+                    ))
+                );
+                
+                const garagesList = document.getElementById('garagesList');
+                if (filtered.length === 0) {
+                    garagesList.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h3>No Garages Found</h3>
+                            <p>Try a different search term</p>
+                        </div>
+                    `;
+                } else {
+                    const systemGarages = filtered.filter(g => g.isFromSystem);
+                    const demoGarages = filtered.filter(g => !g.isFromSystem);
+                    
+                    let html = '';
+                    
+                    if (systemGarages.length > 0) {
+                        html += `
+                            <div style="margin-bottom: 40px;">
+                                <h3 style="margin-bottom: 20px;">Connected Garage Owners (${systemGarages.length})</h3>
+                                <div class="vehicles-grid">
+                                    ${systemGarages.map(garage => createGarageCardHTML(garage)).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    if (demoGarages.length > 0) {
+                        html += `
+                            <div>
+                                <h3 style="margin-bottom: 20px; color: var(--text-secondary);">Demo Garages (${demoGarages.length})</h3>
+                                <div class="vehicles-grid">
+                                    ${demoGarages.map(garage => createGarageCardHTML(garage)).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    garagesList.innerHTML = html;
+                }
+                showToast(`Found ${filtered.length} garage(s) for "${query}"`, 'info');
+            }
+        }
+
+        function handleAddVehicle(e) {
+            e.preventDefault();
+            
+            const vehicle = {
+                id: Date.now().toString(),
+                make: document.getElementById('vehicleMake').value,
+                model: document.getElementById('vehicleModel').value,
+                year: document.getElementById('vehicleYear').value,
+                color: document.getElementById('vehicleColor').value,
+                licensePlate: document.getElementById('licensePlate').value,
+                addedDate: new Date().toISOString()
+            };
+            
+            appState.vehicles.push(vehicle);
+            saveUserData();
+            
+            document.getElementById('addVehicleModal').classList.remove('active');
+            document.getElementById('vehicleForm').reset();
+            
+            showToast('Vehicle added successfully!', 'success');
+            
+            // Update UI
+            if (appState.currentPage === 'vehicles') {
+                loadVehiclesPage();
+            }
+            updateDashboard();
+        }
+
+        function openBookServiceModal() {
+            if (appState.vehicles.length === 0) {
+                showToast('Please add a vehicle first', 'warning');
+                showPage('vehicles');
+                setTimeout(() => {
+                    document.getElementById('addVehicleModal').classList.add('active');
+                }, 300);
+                return;
+            }
+            
+            const modal = document.getElementById('bookServiceModal');
+            const vehicleSelect = document.getElementById('bookVehicle');
+            const garageSelect = document.getElementById('bookGarage');
+            
+            // Populate vehicles
+            vehicleSelect.innerHTML = '<option value="">Choose vehicle</option>';
+            appState.vehicles.forEach(vehicle => {
+                const option = document.createElement('option');
+                option.value = vehicle.id;
+                option.textContent = `${vehicle.make} ${vehicle.model} (${vehicle.licensePlate})`;
+                vehicleSelect.appendChild(option);
+            });
+            
+            // Populate garages
+            garageSelect.innerHTML = '<option value="">Choose garage</option>';
+            appState.garages.forEach(garage => {
+                const option = document.createElement('option');
+                option.value = garage.id;
+                option.textContent = `${garage.name} - ${garage.location}`;
+                garageSelect.appendChild(option);
+            });
+            
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('bookDate').value = tomorrow.toISOString().split('T')[0];
+            
+            modal.classList.add('active');
+        }
+
+       //HandleBookService function
+async function handleBookService(e) {
+    e.preventDefault();
+    
+    const vehicleId = document.getElementById('bookVehicle').value;
+    const garageId = document.getElementById('bookGarage').value;
+    const service = document.getElementById('bookService').value;
+    const date = document.getElementById('bookDate').value;
+    const time = document.getElementById('bookTime').value;
+    
+    if (!vehicleId || !garageId || !service || !date || !time) {
+        showToast('Please fill in all fields', 'error');
+        return;
+    }
+    
+    const vehicle = appState.vehicles.find(v => v.id === vehicleId);
+    const garage = appState.garages.find(g => g.id == garageId);
+    
+    if (!vehicle || !garage) {
+        showToast('Invalid vehicle or garage selected', 'error');
+        return;
+    }
+    
+    const bookingId = `BK${Date.now().toString().slice(-6)}`;
+    
+    const booking = {
+        id: bookingId,
+        vehicle: `${vehicle.make} ${vehicle.model} (${vehicle.licensePlate})`,
+        garage: garage.name,
+        garageEmail: garage.email,
+        service: service.replace('_', ' ').toUpperCase(),
+        date: date,
+        time: time,
+        status: 'pending',
+        price: Math.floor(Math.random() * 5000) + 3000,
+        createdDate: new Date().toISOString()
+    };
+    
+    appState.bookings.push(booking);
+    saveUserData();
+    
+    document.getElementById('bookServiceModal').classList.remove('active');
+    document.getElementById('bookServiceForm').reset();
+    
+    // Send booking confirmation email to customer
+    const emailData = {
+        bookingId: booking.id,
+        serviceType: booking.service,
+        date: booking.date,
+        time: booking.time,
+        vehicle: booking.vehicle,
+        garageName: booking.garage,
+        garageLocation: garage.location,
+        price: booking.price,
+        status: booking.status
+    };
+    
+    await sendEmailNotification('booking_created', emailData);
+    
+    // Send notification to garage owner if email exists
+    if (garage.email) {
+        await notifyGarageOwner(emailData, garage.email);
+    }
+    
+    showToast('Booking confirmed successfully! Check your email for details.', 'success');
+    
+    // Update UI
+    if (appState.currentPage === 'bookings') {
+        loadBookingsPage();
+    }
+    updateDashboard();
+}
+
+// Add function to simulate garage confirmation (for demo)
+function simulateGarageConfirmation(bookingId) {
+    const booking = appState.bookings.find(b => b.id === bookingId);
+    if (booking && booking.status === 'pending') {
+        booking.status = 'confirmed';
+        booking.confirmedAt = new Date().toISOString();
+        saveUserData();
+        
+        // Send confirmation email to customer
+        const emailData = {
+            bookingId: booking.id,
+            serviceType: booking.service,
+            date: booking.date,
+            time: booking.time,
+            vehicle: booking.vehicle,
+            garageName: booking.garage,
+            garageLocation: booking.garageLocation,
+            price: booking.price,
+            status: 'confirmed'
+        };
+        
+        sendEmailNotification('booking_confirmed', emailData);
+        
+        showToast('Booking confirmed! Email sent to customer.', 'success');
+        loadBookingsPage();
+        return true;
+    }
+    return false;
+}
+
+// Add function to simulate service completion
+function simulateServiceCompletion(bookingId) {
+    const booking = appState.bookings.find(b => b.id === bookingId);
+    if (booking && booking.status === 'confirmed') {
+        booking.status = 'completed';
+        booking.completedAt = new Date().toISOString();
+        saveUserData();
+        
+        // Send completion email
+        const emailData = {
+            bookingId: booking.id,
+            serviceType: booking.service,
+            garageName: booking.garage,
+            price: booking.price
+        };
+        
+        sendEmailNotification('booking_completed', emailData);
+        
+        showToast('Service marked as completed! Email sent.', 'success');
+        loadBookingsPage();
+        return true;
+    }
+    return false;
+}
+
+        function handleSaveProfile() {
+            if (!appState.user) return;
+            
+            const updates = {
+                name: document.getElementById('profileFullName').value,
+                email: document.getElementById('profileEmail').value,
+                phone: document.getElementById('profilePhone').value,
+                address: document.getElementById('profileAddress').value,
+                city: document.getElementById('profileCity').value
+            };
+            
+            appState.user = { ...appState.user, ...updates };
+            saveUserData();
+            updateUI();
+            
+            showToast('Profile saved successfully!', 'success');
+            
+            // Update dashboard title
+            if (appState.currentPage === 'dashboard') {
+                const firstName = appState.user.name?.split(' ')[0] || 'Customer';
+                document.getElementById('dashboardTitle').textContent = `Welcome, ${firstName}!`;
+            }
+        }
+
+        function bookForVehicle(vehicleId) {
+            openBookServiceModal();
+            setTimeout(() => {
+                document.getElementById('bookVehicle').value = vehicleId;
+            }, 100);
+        }
+
+        function bookWithGarage(garageId) {
+            openBookServiceModal();
+            setTimeout(() => {
+                document.getElementById('bookGarage').value = garageId;
+            }, 100);
+        }
+
+        function editVehicle(vehicleId) {
+            const vehicle = appState.vehicles.find(v => v.id === vehicleId);
+            if (vehicle) {
+                document.getElementById('vehicleMake').value = vehicle.make;
+                document.getElementById('vehicleModel').value = vehicle.model;
+                document.getElementById('vehicleYear').value = vehicle.year;
+                document.getElementById('licensePlate').value = vehicle.licensePlate;
+                document.getElementById('vehicleColor').value = vehicle.color;
+                
+                const form = document.getElementById('vehicleForm');
+                const submitBtn = form.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-save"></i> Update Vehicle';
+                
+                form.onsubmit = function(e) {
+                    e.preventDefault();
+                    
+                    // Update vehicle
+                    Object.assign(vehicle, {
+                        make: document.getElementById('vehicleMake').value,
+                        model: document.getElementById('vehicleModel').value,
+                        year: document.getElementById('vehicleYear').value,
+                        licensePlate: document.getElementById('licensePlate').value,
+                        color: document.getElementById('vehicleColor').value
+                    });
+                    
+                    saveUserData();
+                    document.getElementById('addVehicleModal').classList.remove('active');
+                    form.reset();
+                    submitBtn.innerHTML = '<i class="fas fa-car"></i> Add Vehicle';
+                    form.onsubmit = handleAddVehicle;
+                    
+                    showToast('Vehicle updated successfully!', 'success');
+                    loadVehiclesPage();
+                };
+                
+                document.getElementById('addVehicleModal').classList.add('active');
+            }
+        }
+
+        function deleteVehicle(vehicleId) {
+            if (confirm('Are you sure you want to delete this vehicle?')) {
+                appState.vehicles = appState.vehicles.filter(v => v.id !== vehicleId);
+                saveUserData();
+                showToast('Vehicle deleted successfully!', 'success');
+                loadVehiclesPage();
+                updateDashboard();
+            }
+        }
+
+        function viewBooking(bookingId) {
+            const booking = appState.bookings.find(b => b.id === bookingId);
+            if (booking) {
+                alert(`Booking Details:\n\nService: ${booking.service}\nDate: ${booking.date}\nTime: ${booking.time}\nVehicle: ${booking.vehicle}\nGarage: ${booking.garage}\nStatus: ${booking.status}\nPrice: KSh ${booking.price}`);
+            }
+        }
+
+        function cancelBooking(bookingId) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                const booking = appState.bookings.find(b => b.id === bookingId);
+                if (booking) {
+                    booking.status = 'cancelled';
+                    saveUserData();
+                    showToast('Booking cancelled successfully!', 'success');
+                    loadBookingsPage();
+                    updateDashboard();
+                }
+            }
+        }
+
+        function viewGarageDetails(garageId) {
+            const garage = appState.garages.find(g => g.id == garageId);
+            if (garage) {
+                let details = `Garage Details:\n\n`;
+                details += `🏢 Name: ${garage.name}\n`;
+                details += `📍 Location: ${garage.location}\n`;
+                
+                if (garage.address) details += `📌 Address: ${garage.address}\n`;
+                if (garage.phone) details += `📞 Phone: ${garage.phone}\n`;
+                if (garage.email) details += `📧 Email: ${garage.email}\n`;
+                
+                details += `⭐ Rating: ${garage.rating || 4.5}/5\n`;
+                
+                details += `\n📋 Services Offered:\n`;
+                if (garage.services && garage.services.length > 0) {
+                    garage.services.forEach(service => {
+                        details += `• ${service}\n`;
+                    });
+                } else {
+                    details += `• General automotive services\n`;
+                }
+                
+                details += `\n📝 Description:\n${garage.description}`;
+                
+                alert(details);
+            }
+        }
+
+        function getStatusColor(status) {
+            switch(status) {
+                case 'pending': return '#f59e0b';
+                case 'confirmed': return '#3b82f6';
+                case 'completed': return '#10b981';
+                case 'cancelled': return '#ef4444';
+                default: return '#94a3b8';
+            }
+        }
+
+        // Testing purposes
+function resetForNewUser() {
+    if (confirm('This will reset your dashboard to a new user state. Continue?')) {
+        localStorage.removeItem('clemotor_visited');
+        localStorage.removeItem('clemotor_vehicles');
+        localStorage.removeItem('clemotor_bookings');
+        appState.isFirstVisit = true;
+        appState.vehicles = [];
+        appState.bookings = [];
+        saveUserData();
+        showToast('Dashboard reset for new user', 'success');
+        showPage('dashboard');
+    }
+}
+
+// In customer-dashboard.html, update the loadGaragesFromGarageSystem function:
+function loadGaragesFromGarageSystem() {
+    try {
+        // Method 1: Load from individual garage storage
+        const individualGarage = localStorage.getItem('clemotor_garage');
+        
+        // Method 2: Load from all garages list
+        const allGarages = JSON.parse(localStorage.getItem('clemotor_all_garages') || '[]');
+        
+        // Method 3: Load from garage owner registrations
+        const garageOwners = JSON.parse(localStorage.getItem('garage_owners') || '[]');
+        
+        const systemGarages = [];
+        
+        // Process individual garage
+        if (individualGarage) {
+            try {
+                const garage = JSON.parse(individualGarage);
+                if (garage.setupComplete && garage.isActive && garage.name) {
+                    systemGarages.push(garage);
+                }
+            } catch (e) {
+                console.error('Error parsing individual garage:', e);
+            }
+        }
+        
+        // Process all garages list
+        allGarages.forEach(garage => {
+            if (garage.isActive && garage.name) {
+                // Check if not already added
+                if (!systemGarages.some(g => g.email === garage.email)) {
+                    systemGarages.push(garage);
+                }
+            }
+        });
+        
+        // Process garage owners
+        garageOwners.forEach(owner => {
+            if (owner.role === 'garage_owner' && owner.businessName) {
+                const garage = {
+                    id: owner.id || Date.now(),
+                    name: owner.businessName,
+                    email: owner.email,
+                    phone: owner.phone,
+                    address: owner.address,
+                    city: owner.city,
+                    country: owner.country || 'Kenya',
+                    description: owner.description || 'Professional automotive service center',
+                    services: owner.services || ['General Automotive Services'],
+                    isActive: true,
+                    isFromSystem: true,
+                    isVerified: owner.isVerified || false,
+                    rating: 4.5, // Initial rating
+                    reviewCount: 0
+                };
+                
+                if (!systemGarages.some(g => g.email === garage.email)) {
+                    systemGarages.push(garage);
+                }
+            }
+        });
+        
+        console.log('Loaded system garages:', systemGarages.length);
+        
+        // Convert to customer garage format and add to appState
+        systemGarages.forEach(garage => {
+            const garageForCustomer = {
+                id: `garage_${garage.id || Date.now()}`,
+                name: garage.name,
+                location: `${garage.city || 'Nairobi'}, ${garage.country || 'Kenya'}`,
+                address: garage.address || '',
+                phone: garage.phone || '',
+                email: garage.email || '',
+                rating: garage.rating || 4.5,
+                reviewCount: garage.reviewCount || 0,
+                services: Array.isArray(garage.services) 
+                    ? garage.services.map(s => typeof s === 'object' ? s.name : s)
+                    : ['General Automotive Services'],
+                description: garage.description || 'Professional automotive service center',
+                mechanicsCount: garage.mechanicsCount || 3,
+                openingHours: {
+                    opening: garage.openingTime || '08:00',
+                    closing: garage.closingTime || '18:00'
+                },
+                isVerified: garage.isVerified || true,
+                distance: calculateDistanceFromUser(garage.city || 'Nairobi'),
+                isFromSystem: true
+            };
+            
+            // Check if garage already exists in appState
+            const existingIndex = appState.garages.findIndex(g => 
+                g.name === garageForCustomer.name || 
+                g.email === garageForCustomer.email
+            );
+            
+            if (existingIndex === -1) {
+                appState.garages.unshift(garageForCustomer); // Add to beginning
+                console.log('Added garage from system:', garageForCustomer.name);
+            } else {
+                // Update existing garage
+                appState.garages[existingIndex] = { 
+                    ...appState.garages[existingIndex], 
+                    ...garageForCustomer 
+                };
+            }
+        });
+        
+    } catch (error) {
+        console.error('Error loading garages from system:', error);
+    }
+}
+
+// Enhanced garage loading function
+function loadGarages() {
+    console.log('Loading garages...');
+    
+    // Start with empty array
+    appState.garages = [];
+    
+    // Load garages from all possible sources
+    loadGaragesFromGarageSystem();
+    
+    // Add demo garages only if no system garages found
+    if (appState.garages.length === 0) {
+        console.log('No system garages found, adding demo garages');
+        appState.garages = [
+            {
+                id: 1,
+                name: 'Nairobi Auto Experts',
+                location: 'Westlands, Nairobi',
+                rating: 4.8,
+                description: 'Professional automotive services with certified mechanics.',
+                services: ['Oil Change', 'Brake Service', 'AC Service', 'Full Service'],
+                isDemo: true
+            },
+            {
+                id: 2,
+                name: 'Mombasa Road Mechanics',
+                location: 'Mombasa Road, Nairobi',
+                rating: 4.5,
+                description: '24/7 emergency services available.',
+                services: ['Tire Services', 'Electrical', 'AC Repair', 'Battery'],
+                isDemo: true
+            }
+        ];
+    }
+    
+    console.log('Total garages loaded:', appState.garages.length);
+    
+    // Update UI
+    updateDashboard();
+    if (appState.currentPage === 'garages') {
+        loadGaragesPage();
+    }
+}
+
+// Add this function to load garages from garage system
+function loadGaragesFromGarageSystem() {
+    console.log('Loading garages from garage system...');
+    
+    // Clear existing garages
+    appState.garages = [];
+    
+    try {
+        // Check for garage data in multiple locations
+        const sources = [
+            localStorage.getItem('clemotor_garage'),
+            localStorage.getItem('clemotor_all_garages'),
+            localStorage.getItem('garage_owners')
+        ];
+        
+        let systemGarages = [];
+        
+        // Check individual garage storage
+        const individualGarage = localStorage.getItem('clemotor_garage');
+        if (individualGarage) {
+            try {
+                const garage = JSON.parse(individualGarage);
+                if (garage.name && garage.city) {
+                    systemGarages.push(garage);
+                }
+            } catch (e) {
+                console.error('Error parsing individual garage:', e);
+            }
+        }
+        
+        // Check all garages list
+        const allGarages = JSON.parse(localStorage.getItem('clemotor_all_garages') || '[]');
+        allGarages.forEach(garage => {
+            if (garage.name && garage.city && garage.isActive) {
+                systemGarages.push(garage);
+            }
+        });
+        
+        // Check garage owner registrations
+        const garageOwners = JSON.parse(localStorage.getItem('garage_owners') || '[]');
+        garageOwners.forEach(owner => {
+            if (owner.role === 'garage_owner' && owner.businessName) {
+                systemGarages.push({
+                    id: owner.id,
+                    name: owner.businessName,
+                    location: `${owner.city}, ${owner.country || 'Kenya'}`,
+                    address: owner.address,
+                    phone: owner.phone,
+                    email: owner.email,
+                    rating: 4.5,
+                    services: owner.services || ['General Automotive Services'],
+                    description: owner.description || 'Professional automotive service center',
+                    isFromSystem: true,
+                    isVerified: owner.isVerified || true
+                });
+            }
+        });
+        
+        console.log('System garages found:', systemGarages.length);
+        
+        // Convert to customer garage format
+        systemGarages.forEach(garage => {
+            const garageForCustomer = {
+                id: `garage_${garage.id || Date.now()}`,
+                name: garage.name,
+                location: `${garage.city || 'Nairobi'}, Kenya`,
+                address: garage.address || '',
+                phone: garage.phone || '',
+                email: garage.email || '',
+                rating: garage.rating || 4.5,
+                reviewCount: 0,
+                services: Array.isArray(garage.services) 
+                    ? garage.services.map(s => typeof s === 'object' ? s.name : s)
+                    : ['General Automotive Services'],
+                description: garage.description || 'Professional automotive service center',
+                mechanicsCount: garage.mechanicsCount || 3,
+                openingHours: {
+                    opening: garage.openingTime || '08:00',
+                    closing: garage.closingTime || '18:00'
+                },
+                isVerified: garage.isVerified || true,
+                isFromSystem: true
+            };
+            
+            // Check if garage already exists
+            const existingIndex = appState.garages.findIndex(g => 
+                g.name === garageForCustomer.name || 
+                g.email === garageForCustomer.email
+            );
+            
+            if (existingIndex === -1) {
+                appState.garages.unshift(garageForCustomer);
+            }
+        });
+        
+    } catch (error) {
+        console.error('Error loading garages from system:', error);
+    }
+}
+
+// Update the loadGarages function
+function loadGarages() {
+    console.log('Loading garages...');
+    
+    // Clear existing garages
+    appState.garages = [];
+    
+    // Load garages from garage system
+    loadGaragesFromGarageSystem();
+    
+    // Add demo garages only if no system garages found
+    if (appState.garages.filter(g => g.isFromSystem).length === 0) {
+        console.log('No system garages found, adding demo garages');
+        appState.garages.push(
+            {
+                id: 1,
+                name: 'Nairobi Auto Experts',
+                location: 'Westlands, Nairobi',
+                rating: 4.8,
+                description: 'Professional automotive services with certified mechanics.',
+                services: ['Oil Change', 'Brake Service', 'AC Service', 'Full Service'],
+                isDemo: true
+            },
+            {
+                id: 2,
+                name: 'Mombasa Road Mechanics',
+                location: 'Mombasa Road, Nairobi',
+                rating: 4.5,
+                description: '24/7 emergency services available.',
+                services: ['Tire Services', 'Electrical', 'AC Repair', 'Battery'],
+                isDemo: true
+            }
+        );
+    }
+    
+    console.log('Total garages loaded:', appState.garages.length);
+    
+    // Update UI
+    updateDashboard();
+    if (appState.currentPage === 'garages') {
+        loadGaragesPage();
+    }
+}
+
+// Function to sync garage data (run periodically)
+function syncGarageData() {
+    console.log('Syncing garage data...');
+    
+    // In customer dashboard
+    if (window.location.href.includes('customer-dashboard')) {
+        loadGarages();
+        if (appState.currentPage === 'garages' || appState.currentPage === 'dashboard') {
+            loadGaragesPage();
+            updateDashboard();
+        }
+    }
+    
+    // In garage dashboard
+    if (window.location.href.includes('garage-dashboard')) {
+        saveGarageToSystem();
+    }
+}
+
+// Run sync every 30 seconds
+setInterval(syncGarageData, 30000);
+
+// Also sync when page becomes visible
+document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+        syncGarageData();
+    }
+});
+
+// Sync on page load
+window.addEventListener('load', syncGarageData);
+
+// Add these helper functions to customer dashboard
+function callGarage(phoneNumber) {
+    if (confirm(`Call ${phoneNumber}?`)) {
+        window.location.href = `tel:${phoneNumber}`;
+    }
+}
+
+function messageGarage(email) {
+    if (confirm(`Send email to ${email}?`)) {
+        window.location.href = `mailto:${email}`;
+    }
+}
+
+// Calculate distance between user and garage (simplified)
+function calculateDistanceFromUser(city) {
+    const userCity = appState.user?.city || 'Nairobi';
+    const distances = {
+        'Nairobi': {
+            'Nairobi': '0-5',
+            'Mombasa': '500',
+            'Kisumu': '350',
+            'Nakuru': '160'
+        }
+    };
+    
+    return distances[userCity]?.[city] || 'Unknown';
+}
+
+// Email service functions
+async function sendEmailNotification(template, bookingData, recipientEmail = null) {
+    try {
+        // Use recipient email or customer email
+        const toEmail = recipientEmail || appState.user?.email;
+        
+        if (!toEmail) {
+            console.error('No email address found');
+            return false;
+        }
+        
+        // For demo/testing, use a mock function
+        if (window.location.hostname === 'localhost' || !window.location.hostname) {
+            return sendMockEmail(template, bookingData, toEmail);
+        }
+        
+        // For production, use your backend/function
+        const response = await fetch('/.netlify/functions/send-email', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                to: toEmail,
+                template: template,
+                data: {
+                    customerName: appState.user?.name || 'Customer',
+                    customerEmail: appState.user?.email,
+                    customerPhone: appState.user?.phone,
+                    ...bookingData
+                }
+            })
+        });
+        
+        if (response.ok) {
+            console.log(`${template} email sent successfully`);
+            return true;
+        } else {
+            console.error('Failed to send email:', await response.text());
+            return false;
+        }
+        
+    } catch (error) {
+        console.error('Error sending email:', error);
+        // Fall back to mock email
+        return sendMockEmail(template, bookingData, recipientEmail);
+    }
+}
+
+function sendMockEmail(template, bookingData, toEmail) {
+    console.log('Mock email sent:', {
+        template,
+        to: toEmail,
+        data: bookingData
+    });
+    
+    // Show a notification to user
+    const emailTemplates = {
+        'booking_created': {
+            title: 'Booking Request Sent',
+            message: 'A confirmation email has been sent to your inbox.'
+        },
+        'booking_confirmed': {
+            title: 'Booking Confirmed!',
+            message: 'Check your email for booking confirmation details.'
+        },
+        'booking_completed': {
+            title: 'Service Completed',
+            message: 'Completion email sent to your inbox.'
+        }
+    };
+    
+    const templateInfo = emailTemplates[template] || {
+        title: 'Notification Sent',
+        message: 'Email notification has been sent.'
+    };
+    
+    showToast(`${templateInfo.title} - ${templateInfo.message}`, 'success');
+    
+    return true; // Always return true for mock
+}
+
+// Function to send email to garage owner
+async function notifyGarageOwner(bookingData, garageEmail) {
+    if (!garageEmail) {
+        console.log('No garage email found');
+        return false;
+    }
+    
+    try {
+        const response = await fetch('/.netlify/functions/send-email', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                to: garageEmail,
+                template: 'new_booking_for_garage',
+                subject: `New Booking: ${bookingData.serviceType}`,
+                data: {
+                    customerName: appState.user?.name || 'Customer',
+                    customerPhone: appState.user?.phone,
+                    ...bookingData
+                }
+            })
+        });
+        
+        return response.ok;
+    } catch (error) {
+        console.error('Error notifying garage:', error);
+        return false;
+    }
+}
+
+// Function to sync garage data (run periodically)
+function syncGarageData() {
+    console.log('Syncing garage data...');
+    
+    // In customer dashboard
+    if (window.location.href.includes('customer-dashboard')) {
+        loadGaragesFromGarageSystem();
+        if (appState.currentPage === 'garages' || appState.currentPage === 'dashboard') {
+            loadGaragesPage();
+            updateDashboard();
+        }
+    }
+    
+    // In garage dashboard
+    if (window.location.href.includes('garage-dashboard')) {
+        saveGarageToSystem();
+    }
+}
+
+// Run sync every 30 seconds
+setInterval(syncGarageData, 30000);
+
+// Also sync when page becomes visible
+document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+        syncGarageData();
+    }
+});
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.getElementById('toastContainer').appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        
+    </script>
+</body>
+</html>

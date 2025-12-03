@@ -1,0 +1,3245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Garage Dashboard - Clemotor Auto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Add Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; /* Professional blue */
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #475569;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --info: #0891b2;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --dark-bg: #0f172a;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(37, 99, 235, 0.1);
+            --shadow-dark: 0 8px 30px rgba(0, 0, 0, 0.3);
+            --accent: #3b82f6;
+            --text-primary: #334155;
+            --text-secondary: #64748b;
+            --bg-primary: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+            --bg-card: rgba(255, 255, 255, 0.98);
+            --bg-sidebar: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            --border-color: #e2e8f0;
+            --gradient-primary: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            --gradient-success: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --gradient-warning: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+            --gradient-danger: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            --gradient-info: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+        }
+
+        .dark-mode {
+            --bg-primary: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --bg-card: rgba(30, 41, 59, 0.95);
+            --light: #1e293b;
+            --dark: #f1f5f9;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border-color: #334155;
+            --shadow: var(--shadow-dark);
+            --bg-sidebar: linear-gradient(180deg, #111827 0%, #1f2937 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header-main {
+            background: var(--gradient-primary);
+            padding: 15px 0;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .notification-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            padding: 30px 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-sidebar);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .user-profile {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-profile .user-avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: var(--gradient-primary);
+            font-size: 1.8rem;
+        }
+
+        .user-profile h3 {
+            color: white;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .user-profile p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .garage-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            color: #34d399;
+        }
+
+        .nav-menu {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .logout-btn {
+            width: 100%;
+            margin-top: 20px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .content-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Page Styles */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Page */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .stat-card.bookings::before { background: var(--gradient-primary); }
+        .stat-card.revenue::before { background: var(--gradient-success); }
+        .stat-card.pending::before { background: var(--gradient-warning); }
+        .stat-card.customers::before { background: var(--gradient-info); }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0V100H1000V0Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .welcome-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .welcome-content p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .get-started-steps {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .step:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: white;
+        }
+
+        .step.active {
+            background: white;
+            color: var(--primary);
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .step.active .step-number {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Bookings List */
+        .bookings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .booking-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .booking-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .booking-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .booking-meta {
+            display: flex;
+            gap: 15px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .booking-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .status-confirmed { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+        .status-in-progress { background: rgba(8, 145, 178, 0.1); color: var(--info); }
+        .status-completed { background: rgba(5, 150, 105, 0.1); color: var(--success); }
+        .status-cancelled { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+
+        .booking-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .service-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Customers Grid */
+        .customers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .customer-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .customer-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Mechanics Grid */
+        .mechanics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .mechanic-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .mechanic-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .mechanic-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .mechanic-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .mechanic-info h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .mechanic-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .mechanic-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background: var(--primary-light);
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Garage Profile */
+        .garage-profile-form {
+            max-width: 800px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-success {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-warning {
+            background: var(--gradient-warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--gradient-danger);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--border-color);
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            margin-bottom: 25px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 25px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        /* Notification Modal */
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .notification-item:hover {
+            background: var(--primary-light);
+        }
+
+        .notification-item.unread {
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+
+        .notification-message {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .notification-time {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 18px 24px;
+            border-radius: var(--border-radius);
+            color: white;
+            z-index: 3000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateX(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .toast.info {
+            background: var(--info);
+        }
+
+        .toast.warning {
+            background: var(--warning);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .get-started-steps {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .booking-card {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .booking-actions {
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-main">
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Clemotor Auto</h1>
+                <span class="logo-badge">Garage Portal</span>
+            </div>
+            <div class="header-actions">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notificationCount">0</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar" title="View Profile">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="user-profile">
+                    <div class="user-avatar" id="profileAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 id="userName">Welcome!</h3>
+                    <p id="garageName">Setup your garage</p>
+                    <div class="garage-status">
+                        <i class="fas fa-circle status-active"></i>
+                        <span id="garageStatus">Setup Required</span>
+                    </div>
+                </div>
+
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-page="dashboard">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="bookings">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Bookings</span>
+                            <span class="badge" style="margin-left: auto; font-size: 0.7rem; background: var(--primary);" id="bookingBadge">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="services">
+                            <i class="fas fa-wrench"></i>
+                            <span>Services</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="mechanics">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Mechanics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="customers">
+                            <i class="fas fa-users"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="garage">
+                            <i class="fas fa-warehouse"></i>
+                            <span>Garage Profile</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="revenue">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Revenue</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <div class="page active" id="dashboardPage">
+                    <div class="content-header">
+                        <div>
+                            <h2 id="dashboardTitle">Garage Dashboard</h2>
+                            <p id="dashboardSubtitle">Manage your garage operations</p>
+                        </div>
+                        <button class="btn btn-primary" id="quickSetupBtn">
+                            <i class="fas fa-rocket"></i> Quick Setup
+                        </button>
+                    </div>
+
+                    <!-- Welcome Banner -->
+                    <div class="welcome-banner" id="welcomeBanner">
+                        <div class="welcome-content">
+                            <h3>Welcome to Your Garage Dashboard!</h3>
+                            <p>Complete these steps to start accepting bookings from customers on Clemotor Auto</p>
+                            
+                            <div class="get-started-steps">
+                                <div class="step active" data-step="1">
+                                    <div class="step-number">1</div>
+                                    <div class="step-text">Setup Profile</div>
+                                </div>
+                                <div class="step" data-step="2">
+                                    <div class="step-number">2</div>
+                                    <div class="step-text">Add Services</div>
+                                </div>
+                                <div class="step" data-step="3">
+                                    <div class="step-number">3</div>
+                                    <div class="step-text">Add Mechanics</div>
+                                </div>
+                                <div class="step" data-step="4">
+                                    <div class="step-number">4</div>
+                                    <div class="step-text">Go Live</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card bookings">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-value" id="totalBookings">0</div>
+                            <div class="stat-label">Total Bookings</div>
+                        </div>
+                        <div class="stat-card revenue">
+                            <div class="stat-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-value" id="totalRevenue">KSh 0</div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+                        <div class="stat-card pending">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-value" id="pendingBookings">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                        <div class="stat-card customers">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-value" id="totalCustomers">0</div>
+                            <div class="stat-label">Customers</div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Bookings -->
+                    <div style="margin-top: 40px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3>Recent Bookings</h3>
+                            <a href="#" onclick="showPage('bookings')" style="color: var(--primary); text-decoration: none; font-weight: 600;">View All →</a>
+                        </div>
+                        <div class="bookings-list" id="recentBookings">
+                            <!-- Recent bookings will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bookings Page -->
+                <div class="page" id="bookingsPage">
+                    <div class="content-header">
+                        <h2>Bookings Management</h2>
+                        <div style="display: flex; gap: 10px;">
+                            <select id="bookingFilter" class="form-control" style="width: 200px;">
+                                <option value="all">All Bookings</option>
+                                <option value="today">Today</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                            <button class="btn btn-primary" id="refreshBookingsBtn">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab active" data-tab="upcoming">Upcoming</button>
+                        <button class="tab" data-tab="in_progress">In Progress</button>
+                        <button class="tab" data-tab="completed">Completed</button>
+                        <button class="tab" data-tab="cancelled">Cancelled</button>
+                    </div>
+
+                    <div id="allBookingsList">
+                        <!-- All bookings will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Services Page -->
+                <div class="page" id="servicesPage">
+                    <div class="content-header">
+                        <h2>Services Management</h2>
+                        <button class="btn btn-primary" id="addServiceBtn">
+                            <i class="fas fa-plus"></i> Add Service
+                        </button>
+                    </div>
+
+                    <div id="servicesList">
+                        <!-- Services will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Mechanics Page -->
+                <div class="page" id="mechanicsPage">
+                    <div class="content-header">
+                        <h2>Mechanics Management</h2>
+                        <button class="btn btn-primary" id="addMechanicBtn">
+                            <i class="fas fa-plus"></i> Add Mechanic
+                        </button>
+                    </div>
+
+                    <div style="margin-bottom: 30px; background: var(--bg-card); padding: 20px; border-radius: var(--border-radius); border: 2px solid var(--border-color);">
+                        <h3 style="margin-bottom: 15px;">Garage Experience</h3>
+                        <div style="font-size: 1.2rem; font-weight: 600; color: var(--primary);" id="garageExperience">
+                            Loading...
+                        </div>
+                        <p style="color: var(--text-secondary); margin-top: 5px;">Years of combined experience</p>
+                    </div>
+
+                    <div id="mechanicsList">
+                        <!-- Mechanics will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Customers Page -->
+                <div class="page" id="customersPage">
+                    <div class="content-header">
+                        <h2>Customers</h2>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="customerSearch" class="form-control" placeholder="Search customers..." style="width: 300px;">
+                            <button class="btn btn-primary" id="searchCustomerBtn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="customersList">
+                        <!-- Customers will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Garage Profile Page -->
+                <div class="page" id="garagePage">
+                    <div class="content-header">
+                        <h2>Garage Profile</h2>
+                        <button class="btn btn-primary" id="saveGarageBtn">
+                            <i class="fas fa-save"></i> Save Profile
+                        </button>
+                    </div>
+
+                    <div class="garage-profile-form">
+                        <div class="form-group">
+                            <label class="form-label" for="garageNameInput">Garage Name *</label>
+                            <input type="text" id="garageNameInput" class="form-control" placeholder="Enter your garage name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="garageDescription">Description</label>
+                            <textarea id="garageDescription" class="form-control" rows="4" placeholder="Describe your garage services and specialties..."></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="garagePhone">Phone Number *</label>
+                                <input type="tel" id="garagePhone" class="form-control" placeholder="+254 700 000 000" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="garageEmail">Email</label>
+                                <input type="email" id="garageEmail" class="form-control" placeholder="garage@example.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="garageAddress">Address *</label>
+                            <input type="text" id="garageAddress" class="form-control" placeholder="Full address" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="garageCity">City *</label>
+                                <input type="text" id="garageCity" class="form-control" placeholder="City" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="garageCountry">Country</label>
+                                <input type="text" id="garageCountry" class="form-control" value="Kenya" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="garageEstYear">Year Established *</label>
+                            <input type="number" id="garageEstYear" class="form-control" min="1900" max="2024" placeholder="e.g., 2010" required>
+                        </div>
+                        
+                        <h3 style="margin: 30px 0 20px 0; color: var(--text-primary);">Business Hours</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="openingTime">Opening Time</label>
+                                <input type="time" id="openingTime" class="form-control" value="08:00">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="closingTime">Closing Time</label>
+                                <input type="time" id="closingTime" class="form-control" value="18:00">
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 30px;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="garageActive">
+                                <span style="font-weight: 600;">Make garage visible to customers</span>
+                            </label>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 5px;">
+                                When enabled, customers will be able to find and book your garage
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Page -->
+                <div class="page" id="revenuePage">
+                    <div class="content-header">
+                        <h2>Revenue & Analytics</h2>
+                        <div style="display: flex; gap: 10px;">
+                            <select id="revenuePeriod" class="form-control" style="width: 200px;">
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month" selected>This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="revenueContent">
+                        <!-- Revenue analytics will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div class="page" id="settingsPage">
+                    <div class="content-header">
+                        <h2>Settings</h2>
+                    </div>
+
+                    <div style="max-width: 600px;">
+                        <div class="form-group">
+                            <label class="form-label" for="ownerName">Owner Name *</label>
+                            <input type="text" id="ownerName" class="form-control" placeholder="Your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="ownerEmail">Email Address *</label>
+                            <input type="email" id="ownerEmail" class="form-control" placeholder="owner@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="ownerPhone">Phone Number *</label>
+                            <input type="tel" id="ownerPhone" class="form-control" placeholder="+254 700 000 000" required>
+                        </div>
+                        
+                        <h3 style="margin: 30px 0 20px 0; color: var(--text-primary);">Notification Preferences</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="notifyNewBookings" checked>
+                                <span>New booking notifications</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="notifyCancellations" checked>
+                                <span>Booking cancellation alerts</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="notifyReviews">
+                                <span>New review alerts</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="notifyPayments" checked>
+                                <span>Payment notifications</span>
+                            </label>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="saveSettingsBtn">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                        
+                        <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--border-color);">
+                            <h3 style="margin-bottom: 15px; color: var(--danger);">Danger Zone</h3>
+                            <button class="btn btn-danger" id="deleteAccountBtn">
+                                <i class="fas fa-trash"></i> Delete Garage Account
+                            </button>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 10px;">
+                                This will permanently delete your garage and all associated data
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Service Modal -->
+    <div class="modal" id="addServiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Service</h3>
+                <button class="close-modal" id="closeServiceModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="serviceForm">
+                    <div class="form-group">
+                        <label class="form-label" for="serviceName">Service Name *</label>
+                        <input type="text" id="serviceName" class="form-control" placeholder="e.g., Oil Change, Brake Service" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="serviceDescription">Description</label>
+                        <textarea id="serviceDescription" class="form-control" rows="3" placeholder="Describe the service..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="servicePrice">Price (KSh) *</label>
+                            <input type="number" id="servicePrice" class="form-control" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="serviceDuration">Duration (minutes) *</label>
+                            <input type="number" id="serviceDuration" class="form-control" min="15" step="15" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="serviceCategory">Category</label>
+                        <select id="serviceCategory" class="form-control">
+                            <option value="maintenance">Maintenance</option>
+                            <option value="repair">Repair</option>
+                            <option value="diagnostic">Diagnostic</option>
+                            <option value="tires">Tires & Wheels</option>
+                            <option value="ac">AC Service</option>
+                            <option value="brakes">Brakes</option>
+                            <option value="engine">Engine</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" id="serviceActive" checked>
+                            <span>Service is available for booking</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+                            <i class="fas fa-plus-circle"></i> Add Service
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Mechanic Modal -->
+    <div class="modal" id="addMechanicModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Mechanic</h3>
+                <button class="close-modal" id="closeMechanicModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="mechanicForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="mechanicFirstName">First Name *</label>
+                            <input type="text" id="mechanicFirstName" class="form-control" placeholder="First name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="mechanicLastName">Last Name *</label>
+                            <input type="text" id="mechanicLastName" class="form-control" placeholder="Last name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="mechanicEmail">Email</label>
+                        <input type="email" id="mechanicEmail" class="form-control" placeholder="mechanic@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="mechanicPhone">Phone Number *</label>
+                        <input type="tel" id="mechanicPhone" class="form-control" placeholder="+254 700 000 000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="mechanicSpecialty">Specialty *</label>
+                        <select id="mechanicSpecialty" class="form-control" required>
+                            <option value="">Select specialty</option>
+                            <option value="general">General Mechanic</option>
+                            <option value="engine">Engine Specialist</option>
+                            <option value="transmission">Transmission Specialist</option>
+                            <option value="electrical">Electrical Systems</option>
+                            <option value="ac">AC Specialist</option>
+                            <option value="brakes">Brake Specialist</option>
+                            <option value="suspension">Suspension Specialist</option>
+                            <option value="diagnostic">Diagnostic Expert</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="mechanicExperience">Years of Experience *</label>
+                        <input type="number" id="mechanicExperience" class="form-control" min="0" max="50" placeholder="e.g., 5" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="mechanicHourlyRate">Hourly Rate (KSh)</label>
+                        <input type="number" id="mechanicHourlyRate" class="form-control" min="0" placeholder="e.g., 1500">
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" id="mechanicActive" checked>
+                            <span>Mechanic is currently active</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+                            <i class="fas fa-user-plus"></i> Add Mechanic
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div class="modal" id="notificationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Notifications</h3>
+                <button class="close-modal" id="closeNotificationModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="notificationsList">
+                    <!-- Notifications will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Details Modal -->
+    <div class="modal" id="bookingDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Booking Details</h3>
+                <button class="close-modal" id="closeBookingModal">&times;</button>
+            </div>
+            <div class="modal-body" id="bookingDetailsContent">
+                <!-- Booking details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div class="modal" id="customerDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Customer Details</h3>
+                <button class="close-modal" id="closeCustomerModal">&times;</button>
+            </div>
+            <div class="modal-body" id="customerDetailsContent">
+                <!-- Customer details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script>
+        // Garage App State
+        const garageApp = {
+            user: {
+                id: 2,
+                name: 'Sarah Garage Owner',
+                email: 'garage@example.com',
+                phone: '+254723456789',
+                role: 'garage_owner'
+            },
+            garage: {
+                id: null,
+                name: '',
+                description: '',
+                address: '',
+                city: '',
+                phone: '',
+                email: '',
+                establishedYear: new Date().getFullYear(),
+                isActive: false,
+                setupComplete: false
+            },
+            services: [],
+            mechanics: [],
+            bookings: [],
+            customers: [],
+            notifications: [],
+            currentStep: 1
+        };
+
+        // Demo Data
+        const demoBookings = [
+            {
+                id: 'BK001',
+                customer: 'John Doe',
+                customerPhone: '+254712345678',
+                vehicle: 'Toyota RAV4 - KDA 123A',
+                service: 'Oil Change',
+                date: new Date().toISOString().split('T')[0],
+                time: '10:00',
+                status: 'pending',
+                price: 3500,
+                notes: 'Regular maintenance'
+            },
+            {
+                id: 'BK002',
+                customer: 'Jane Smith',
+                customerPhone: '+254712345679',
+                vehicle: 'Mercedes C-Class - KCB 456B',
+                service: 'Brake Service',
+                date: new Date().toISOString().split('T')[0],
+                time: '14:00',
+                status: 'confirmed',
+                price: 8500,
+                notes: 'Brakes squeaking'
+            }
+        ];
+
+        const demoServices = [
+            {
+                id: 1,
+                name: 'Oil Change',
+                description: 'Full synthetic oil change with filter replacement',
+                price: 3500,
+                duration: 60,
+                category: 'maintenance',
+                isActive: true
+            },
+            {
+                id: 2,
+                name: 'Brake Service',
+                description: 'Complete brake inspection and pad replacement',
+                price: 8500,
+                duration: 120,
+                category: 'brakes',
+                isActive: true
+            },
+            {
+                id: 3,
+                name: 'AC Service',
+                description: 'AC system check, cleaning and recharge',
+                price: 4500,
+                duration: 90,
+                category: 'ac',
+                isActive: true
+            }
+        ];
+
+        const demoMechanics = [
+            {
+                id: 1,
+                firstName: 'James',
+                lastName: 'Mwangi',
+                fullName: 'James Mwangi',
+                email: 'james@example.com',
+                phone: '+254712345680',
+                specialty: 'Engine Specialist',
+                experience: 8,
+                hourlyRate: 2000,
+                isActive: true,
+                joinedDate: '2020-03-15'
+            },
+            {
+                id: 2,
+                firstName: 'Peter',
+                lastName: 'Omondi',
+                fullName: 'Peter Omondi',
+                email: 'peter@example.com',
+                phone: '+254712345681',
+                specialty: 'Electrical Systems',
+                experience: 5,
+                hourlyRate: 1500,
+                isActive: true,
+                joinedDate: '2021-06-10'
+            }
+        ];
+
+        const demoCustomers = [
+            {
+                id: 1,
+                name: 'John Doe',
+                email: 'john@example.com',
+                phone: '+254712345678',
+                totalBookings: 3,
+                lastVisit: '2024-01-15',
+                totalSpent: 15500
+            },
+            {
+                id: 2,
+                name: 'Jane Smith',
+                email: 'jane@example.com',
+                phone: '+254712345679',
+                totalBookings: 2,
+                lastVisit: '2024-01-10',
+                totalSpent: 12000
+            }
+        ];
+
+        const demoNotifications = [
+            {
+                id: 1,
+                title: 'New Booking Received',
+                message: 'John Doe booked an Oil Change service for tomorrow at 10:00 AM',
+                type: 'booking',
+                timestamp: new Date(Date.now() - 3600000).toISOString(),
+                read: false
+            },
+            {
+                id: 2,
+                title: 'Booking Confirmed',
+                message: 'Jane Smith confirmed her Brake Service appointment',
+                type: 'confirmation',
+                timestamp: new Date(Date.now() - 7200000).toISOString(),
+                read: false
+            },
+            {
+                id: 3,
+                title: 'Payment Received',
+                message: 'Payment of KSh 8,500 received for booking BK002',
+                type: 'payment',
+                timestamp: new Date(Date.now() - 10800000).toISOString(),
+                read: true
+            }
+        ];
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGarageData();
+            setupEventListeners();
+            showPage('dashboard');
+            updateDashboard();
+            checkSetupStatus();
+            loadNotifications();
+        });
+
+        function loadGarageData() {
+            // Load from localStorage
+            const savedUser = localStorage.getItem('clemotor_garage_user');
+            if (savedUser) {
+                garageApp.user = JSON.parse(savedUser);
+            } else {
+                // Check if user is logged in from main app
+                const mainAppUser = localStorage.getItem('currentUser');
+                if (mainAppUser) {
+                    const user = JSON.parse(mainAppUser);
+                    if (user.role === 'garage_owner') {
+                        // Convert main app user to garage user format
+                        const garageUser = {
+                            id: user.id,
+                            name: user.name,
+                            email: user.email,
+                            phone: user.phone,
+                            role: 'garage_owner'
+                        };
+                        garageApp.user = garageUser;
+                        localStorage.setItem('clemotor_garage_user', JSON.stringify(garageUser));
+                    } else {
+                        window.location.href = 'customer-dashboard.html';
+                        return;
+                    }
+                } else {
+                    window.location.href = 'index.html';
+                    return;
+                }
+            }
+            
+            // Load garage data
+            const savedGarage = localStorage.getItem('clemotor_garage');
+            if (savedGarage) {
+                garageApp.garage = JSON.parse(savedGarage);
+            }
+            
+            // Load services
+            const savedServices = localStorage.getItem('clemotor_garage_services');
+            if (savedServices) {
+                garageApp.services = JSON.parse(savedServices);
+            } else {
+                garageApp.services = demoServices;
+                localStorage.setItem('clemotor_garage_services', JSON.stringify(demoServices));
+            }
+            
+            // Load mechanics
+            const savedMechanics = localStorage.getItem('clemotor_garage_mechanics');
+            if (savedMechanics) {
+                garageApp.mechanics = JSON.parse(savedMechanics);
+            } else {
+                garageApp.mechanics = demoMechanics;
+                localStorage.setItem('clemotor_garage_mechanics', JSON.stringify(demoMechanics));
+            }
+            
+            // Load bookings
+            const savedBookings = localStorage.getItem('clemotor_garage_bookings');
+            if (savedBookings) {
+                garageApp.bookings = JSON.parse(savedBookings);
+            } else {
+                garageApp.bookings = demoBookings;
+                localStorage.setItem('clemotor_garage_bookings', JSON.stringify(demoBookings));
+            }
+            
+            // Load customers
+            const savedCustomers = localStorage.getItem('clemotor_garage_customers');
+            if (savedCustomers) {
+                garageApp.customers = JSON.parse(savedCustomers);
+            } else {
+                garageApp.customers = demoCustomers;
+                localStorage.setItem('clemotor_garage_customers', JSON.stringify(demoCustomers));
+            }
+            
+            // Load notifications
+            const savedNotifications = localStorage.getItem('clemotor_garage_notifications');
+            if (savedNotifications) {
+                garageApp.notifications = JSON.parse(savedNotifications);
+            } else {
+                garageApp.notifications = demoNotifications;
+                localStorage.setItem('clemotor_garage_notifications', JSON.stringify(demoNotifications));
+            }
+            
+            updateUI();
+        }
+
+        function saveGarageData() {
+            localStorage.setItem('clemotor_garage_user', JSON.stringify(garageApp.user));
+            localStorage.setItem('clemotor_garage', JSON.stringify(garageApp.garage));
+            localStorage.setItem('clemotor_garage_services', JSON.stringify(garageApp.services));
+            localStorage.setItem('clemotor_garage_mechanics', JSON.stringify(garageApp.mechanics));
+            localStorage.setItem('clemotor_garage_bookings', JSON.stringify(garageApp.bookings));
+            localStorage.setItem('clemotor_garage_customers', JSON.stringify(garageApp.customers));
+            localStorage.setItem('clemotor_garage_notifications', JSON.stringify(garageApp.notifications));
+        }
+
+        function updateUI() {
+            // Update user info
+            document.getElementById('userName').textContent = garageApp.user.name || 'Welcome!';
+            document.getElementById('garageName').textContent = garageApp.garage.name || 'Setup your garage';
+            
+            // Update avatar
+            const avatar = document.getElementById('userAvatar');
+            const profileAvatar = document.getElementById('profileAvatar');
+            if (garageApp.user.name) {
+                const initials = garageApp.user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                avatar.innerHTML = initials;
+                profileAvatar.innerHTML = initials;
+            }
+            
+            // Update garage status
+            const statusElement = document.getElementById('garageStatus');
+            if (garageApp.garage.setupComplete && garageApp.garage.isActive) {
+                statusElement.textContent = 'Active';
+                statusElement.style.color = '#34d399';
+            } else if (garageApp.garage.setupComplete) {
+                statusElement.textContent = 'Inactive';
+                statusElement.style.color = '#f59e0b';
+            } else {
+                statusElement.textContent = 'Setup Required';
+                statusElement.style.color = '#ef4444';
+            }
+            
+            // Update garage form
+            document.getElementById('garageNameInput').value = garageApp.garage.name || '';
+            document.getElementById('garageDescription').value = garageApp.garage.description || '';
+            document.getElementById('garagePhone').value = garageApp.garage.phone || '';
+            document.getElementById('garageEmail').value = garageApp.garage.email || '';
+            document.getElementById('garageAddress').value = garageApp.garage.address || '';
+            document.getElementById('garageCity').value = garageApp.garage.city || '';
+            document.getElementById('garageEstYear').value = garageApp.garage.establishedYear || new Date().getFullYear();
+            document.getElementById('garageActive').checked = garageApp.garage.isActive || false;
+            
+            // Update settings form
+            document.getElementById('ownerName').value = garageApp.user.name || '';
+            document.getElementById('ownerEmail').value = garageApp.user.email || '';
+            document.getElementById('ownerPhone').value = garageApp.user.phone || '';
+        }
+
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                });
+            });
+            
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.clear();
+                    showToast('Logged out successfully', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                }
+            });
+            
+            // Theme toggle
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            // Notification button
+            document.getElementById('notificationBtn').addEventListener('click', showNotifications);
+            
+            // Quick setup button
+            document.getElementById('quickSetupBtn').addEventListener('click', function() {
+                showPage('garage');
+                showToast('Complete your garage profile to get started', 'info');
+            });
+            
+            // Add service button
+            document.getElementById('addServiceBtn').addEventListener('click', function() {
+                document.getElementById('addServiceModal').classList.add('active');
+                document.getElementById('serviceForm').reset();
+                document.getElementById('serviceForm').onsubmit = handleAddService;
+            });
+            
+            // Add mechanic button
+            document.getElementById('addMechanicBtn').addEventListener('click', function() {
+                document.getElementById('addMechanicModal').classList.add('active');
+                document.getElementById('mechanicForm').reset();
+                document.getElementById('mechanicForm').onsubmit = handleAddMechanic;
+            });
+            
+            // Save garage profile
+            document.getElementById('saveGarageBtn').addEventListener('click', saveGarageProfile);
+            
+            // Save settings
+            document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
+            
+            // Delete account
+            document.getElementById('deleteAccountBtn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to delete your garage account? This action cannot be undone!')) {
+                    localStorage.removeItem('clemotor_garage_user');
+                    localStorage.removeItem('clemotor_garage');
+                    localStorage.removeItem('clemotor_garage_services');
+                    localStorage.removeItem('clemotor_garage_mechanics');
+                    localStorage.removeItem('clemotor_garage_bookings');
+                    localStorage.removeItem('clemotor_garage_customers');
+                    localStorage.removeItem('clemotor_garage_notifications');
+                    showToast('Garage account deleted successfully', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                }
+            });
+            
+            // Modal close buttons
+            document.getElementById('closeServiceModal').addEventListener('click', function() {
+                document.getElementById('addServiceModal').classList.remove('active');
+            });
+            
+            document.getElementById('closeMechanicModal').addEventListener('click', function() {
+                document.getElementById('addMechanicModal').classList.remove('active');
+            });
+            
+            document.getElementById('closeNotificationModal').addEventListener('click', function() {
+                document.getElementById('notificationModal').classList.remove('active');
+            });
+            
+            document.getElementById('closeBookingModal').addEventListener('click', function() {
+                document.getElementById('bookingDetailsModal').classList.remove('active');
+            });
+            
+            document.getElementById('closeCustomerModal').addEventListener('click', function() {
+                document.getElementById('customerDetailsModal').classList.remove('active');
+            });
+            
+            // Forms
+            document.getElementById('serviceForm').addEventListener('submit', handleAddService);
+            document.getElementById('mechanicForm').addEventListener('submit', handleAddMechanic);
+            document.getElementById('bookingFilter').addEventListener('change', filterBookings);
+            document.getElementById('refreshBookingsBtn').addEventListener('click', loadBookingsPage);
+            document.getElementById('searchCustomerBtn').addEventListener('click', searchCustomers);
+            document.getElementById('customerSearch').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') searchCustomers();
+            });
+            
+            // Tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    filterBookings();
+                });
+            });
+            
+            // Steps
+            document.querySelectorAll('.step').forEach(step => {
+                step.addEventListener('click', function() {
+                    const stepNum = parseInt(this.getAttribute('data-step'));
+                    goToStep(stepNum);
+                });
+            });
+            
+            // Close modals on outside click
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.classList.remove('active');
+                }
+            });
+        }
+
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName + 'Page').classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`.nav-link[data-page="${pageName}"]`).classList.add('active');
+            
+            // Load page content
+            switch(pageName) {
+                case 'bookings':
+                    loadBookingsPage();
+                    break;
+                case 'services':
+                    loadServicesPage();
+                    break;
+                case 'mechanics':
+                    loadMechanicsPage();
+                    break;
+                case 'customers':
+                    loadCustomersPage();
+                    break;
+                case 'revenue':
+                    loadRevenuePage();
+                    break;
+                case 'dashboard':
+                    updateDashboard();
+                    break;
+            }
+        }
+
+        function checkSetupStatus() {
+            if (!garageApp.garage.name) {
+                // New garage - show welcome banner
+                document.getElementById('welcomeBanner').style.display = 'block';
+                document.getElementById('quickSetupBtn').classList.add('pulse');
+                showToast('Welcome! Please setup your garage profile to get started.', 'info');
+            } else {
+                document.getElementById('welcomeBanner').style.display = 'none';
+                document.getElementById('quickSetupBtn').classList.remove('pulse');
+            }
+        }
+
+        function updateDashboard() {
+            // Update stats
+            document.getElementById('totalBookings').textContent = garageApp.bookings.length;
+            document.getElementById('totalRevenue').textContent = 'KSh ' + garageApp.bookings.reduce((sum, b) => sum + b.price, 0).toLocaleString();
+            document.getElementById('pendingBookings').textContent = garageApp.bookings.filter(b => b.status === 'pending').length;
+            document.getElementById('totalCustomers').textContent = garageApp.customers.length;
+            
+            // Update booking badge
+            const pendingCount = garageApp.bookings.filter(b => b.status === 'pending').length;
+            document.getElementById('bookingBadge').textContent = pendingCount;
+            
+            // Update dashboard title
+            if (garageApp.garage.name) {
+                document.getElementById('dashboardTitle').textContent = `Welcome back, ${garageApp.user.name.split(' ')[0]}!`;
+                document.getElementById('dashboardSubtitle').textContent = `Managing ${garageApp.garage.name}`;
+            }
+            
+            // Load recent bookings
+            loadRecentBookings();
+        }
+
+        function loadRecentBookings() {
+            const recentBookings = garageApp.bookings.slice(0, 3);
+            const recentBookingsElement = document.getElementById('recentBookings');
+            
+            if (recentBookings.length === 0) {
+                recentBookingsElement.innerHTML = `
+                    <div class="empty-state" style="padding: 30px;">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>No Bookings Yet</h3>
+                        <p>When customers book your services, they'll appear here</p>
+                    </div>
+                `;
+            } else {
+                recentBookingsElement.innerHTML = recentBookings.map(booking => `
+                    <div class="booking-card">
+                        <div class="booking-info">
+                            <h4>${booking.service}</h4>
+                            <div class="booking-meta">
+                                <span><i class="far fa-calendar"></i> ${booking.date}</span>
+                                <span><i class="far fa-clock"></i> ${booking.time}</span>
+                                <span><i class="fas fa-user"></i> ${booking.customer}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="booking-status status-${booking.status}">${booking.status}</span>
+                            <div style="margin-top: 10px; text-align: right; font-weight: 600; color: var(--primary);">
+                                KSh ${booking.price}
+                            </div>
+                            <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                <button class="btn btn-outline btn-small" onclick="viewBookingDetails('${booking.id}')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                ${booking.status === 'pending' ? `
+                                    <button class="btn btn-success btn-small" onclick="updateBookingStatus('${booking.id}', 'confirmed')">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="btn btn-danger btn-small" onclick="updateBookingStatus('${booking.id}', 'cancelled')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadBookingsPage() {
+            const allBookingsList = document.getElementById('allBookingsList');
+            const filter = document.getElementById('bookingFilter').value;
+            const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+            
+            let filteredBookings = garageApp.bookings;
+            
+            // Apply tab filter
+            if (activeTab !== 'upcoming') {
+                filteredBookings = filteredBookings.filter(b => b.status === activeTab);
+            } else {
+                filteredBookings = filteredBookings.filter(b => ['pending', 'confirmed', 'in_progress'].includes(b.status));
+            }
+            
+            // Apply date filter
+            if (filter === 'today') {
+                const today = new Date().toISOString().split('T')[0];
+                filteredBookings = filteredBookings.filter(b => b.date === today);
+            }
+            
+            if (filteredBookings.length === 0) {
+                allBookingsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>No Bookings Found</h3>
+                        <p>No bookings match your current filters</p>
+                    </div>
+                `;
+            } else {
+                allBookingsList.innerHTML = `
+                    <div class="bookings-list">
+                        ${filteredBookings.map(booking => `
+                            <div class="booking-card">
+                                <div class="booking-info">
+                                    <h4>${booking.service} - ${booking.vehicle}</h4>
+                                    <div class="booking-meta">
+                                        <span><i class="far fa-calendar"></i> ${booking.date}</span>
+                                        <span><i class="far fa-clock"></i> ${booking.time}</span>
+                                        <span><i class="fas fa-user"></i> ${booking.customer}</span>
+                                        <span><i class="fas fa-phone"></i> ${booking.customerPhone}</span>
+                                    </div>
+                                    ${booking.notes ? `<div style="margin-top: 8px; color: var(--text-secondary); font-size: 0.9rem;">
+                                        <i class="fas fa-sticky-note"></i> ${booking.notes}
+                                    </div>` : ''}
+                                </div>
+                                <div>
+                                    <span class="booking-status status-${booking.status}">${booking.status}</span>
+                                    <div style="margin-top: 10px; text-align: right; font-weight: 600; color: var(--primary);">
+                                        KSh ${booking.price}
+                                    </div>
+                                    <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                        <button class="btn btn-outline btn-small" onclick="viewBookingDetails('${booking.id}')">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                        ${getBookingActions(booking)}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        
+
+        function loadServicesPage() {
+            const servicesList = document.getElementById('servicesList');
+            
+            if (garageApp.services.length === 0) {
+                servicesList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-wrench"></i>
+                        <h3>No Services Added</h3>
+                        <p>Add your first service to start accepting bookings</p>
+                        <button class="btn btn-primary" onclick="document.getElementById('addServiceModal').classList.add('active')" style="margin-top: 20px;">
+                            <i class="fas fa-plus"></i> Add Service
+                        </button>
+                    </div>
+                `;
+            } else {
+                servicesList.innerHTML = `
+                    <div class="services-grid">
+                        ${garageApp.services.map(service => `
+                            <div class="service-card">
+                                <div class="service-header">
+                                    <div class="service-name">${service.name}</div>
+                                    <div class="service-price">KSh ${service.price}</div>
+                                </div>
+                                
+                                <div style="margin-bottom: 15px; color: var(--text-secondary);">
+                                    ${service.description}
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                    <span style="background: var(--primary-light); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;">
+                                        ${service.duration} mins
+                                    </span>
+                                    <span style="background: ${service.isActive ? 'var(--success)' : 'var(--danger)'}; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;">
+                                        ${service.isActive ? 'Active' : 'Inactive'}
+                                    </span>
+                                </div>
+                                
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn btn-outline btn-small" onclick="editService(${service.id})" style="flex: 1;">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-danger btn-small" onclick="deleteService(${service.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function loadMechanicsPage() {
+            const mechanicsList = document.getElementById('mechanicsList');
+            
+            // Calculate garage experience
+            const currentYear = new Date().getFullYear();
+            const garageEstYear = garageApp.garage.establishedYear || currentYear;
+            const garageYears = currentYear - garageEstYear;
+            document.getElementById('garageExperience').textContent = `${garageYears} years`;
+            
+            if (garageApp.mechanics.length === 0) {
+                mechanicsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-user-cog"></i>
+                        <h3>No Mechanics Added</h3>
+                        <p>Add your mechanics to manage your team</p>
+                        <button class="btn btn-primary" onclick="document.getElementById('addMechanicModal').classList.add('active')" style="margin-top: 20px;">
+                            <i class="fas fa-plus"></i> Add Mechanic
+                        </button>
+                    </div>
+                `;
+            } else {
+                mechanicsList.innerHTML = `
+                    <div class="mechanics-grid">
+                        ${garageApp.mechanics.map(mechanic => `
+                            <div class="mechanic-card">
+                                <div class="mechanic-header">
+                                    <div class="mechanic-avatar">
+                                        ${mechanic.firstName[0]}${mechanic.lastName[0]}
+                                    </div>
+                                    <div class="mechanic-info">
+                                        <h4>${mechanic.fullName}</h4>
+                                        <p>${mechanic.specialty}</p>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 15px;">
+                                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                        <span style="color: var(--text-secondary);">
+                                            <i class="fas fa-envelope"></i> ${mechanic.email}
+                                        </span>
+                                        <span style="color: var(--text-secondary);">
+                                            <i class="fas fa-phone"></i> ${mechanic.phone}
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mechanic-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">${mechanic.experience}</div>
+                                        <div class="stat-label">Years Exp</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">KSh ${mechanic.hourlyRate}</div>
+                                        <div class="stat-label">Hourly Rate</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">${mechanic.isActive ? 'Active' : 'Inactive'}</div>
+                                        <div class="stat-label">Status</div>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                                    <button class="btn btn-outline btn-small" onclick="editMechanic(${mechanic.id})" style="flex: 1;">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-danger btn-small" onclick="deleteMechanic(${mechanic.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function loadCustomersPage() {
+            const customersList = document.getElementById('customersList');
+            
+            if (garageApp.customers.length === 0) {
+                customersList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-users"></i>
+                        <h3>No Customers Yet</h3>
+                        <p>Customers will appear here after booking your services</p>
+                    </div>
+                `;
+            } else {
+                customersList.innerHTML = `
+                    <div class="customers-grid">
+                        ${garageApp.customers.map(customer => `
+                            <div class="customer-card">
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                                    <div style="width: 50px; height: 50px; background: var(--gradient-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                                        ${customer.name.split(' ').map(n => n[0]).join('').toUpperCase()}
+                                    </div>
+                                    <div>
+                                        <h3 style="margin-bottom: 5px;">${customer.name}</h3>
+                                        <p style="color: var(--text-secondary); font-size: 0.9rem;">${customer.email}</p>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;">
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">${customer.totalBookings}</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Bookings</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">KSh ${customer.totalSpent.toLocaleString()}</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Total Spent</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">${formatDate(customer.lastVisit)}</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Last Visit</div>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn btn-primary btn-small" onclick="viewCustomerDetails(${customer.id})" style="flex: 1;">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </button>
+                                    <button class="btn btn-outline btn-small" onclick="messageCustomer('${customer.email}')">
+                                        <i class="fas fa-envelope"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function loadNotifications() {
+            const unreadCount = garageApp.notifications.filter(n => !n.read).length;
+            document.getElementById('notificationCount').textContent = unreadCount;
+        }
+
+        function showNotifications() {
+            const modal = document.getElementById('notificationModal');
+            const notificationsList = document.getElementById('notificationsList');
+            
+            if (garageApp.notifications.length === 0) {
+                notificationsList.innerHTML = `
+                    <div class="empty-state" style="padding: 40px 20px;">
+                        <i class="fas fa-bell-slash"></i>
+                        <h3>No Notifications</h3>
+                        <p>You're all caught up!</p>
+                    </div>
+                `;
+            } else {
+                notificationsList.innerHTML = garageApp.notifications.map(notification => `
+                    <div class="notification-item ${!notification.read ? 'unread' : ''}" onclick="markNotificationAsRead(${notification.id})">
+                        <div class="notification-title">${notification.title}</div>
+                        <div class="notification-message">${notification.message}</div>
+                        <div class="notification-time">${formatTimeAgo(notification.timestamp)}</div>
+                    </div>
+                `).join('');
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function markNotificationAsRead(notificationId) {
+            const notification = garageApp.notifications.find(n => n.id === notificationId);
+            if (notification && !notification.read) {
+                notification.read = true;
+                saveGarageData();
+                loadNotifications();
+                showToast('Notification marked as read', 'success');
+            }
+        }
+
+        function addNotification(title, message, type = 'info') {
+            const notification = {
+                id: Date.now(),
+                title,
+                message,
+                type,
+                timestamp: new Date().toISOString(),
+                read: false
+            };
+            
+            garageApp.notifications.unshift(notification);
+            saveGarageData();
+            loadNotifications();
+            
+            // Show toast for important notifications
+            if (type === 'booking' || type === 'payment') {
+                showToast(title, 'info');
+            }
+        }
+
+        function getBookingActions(booking) {
+            switch(booking.status) {
+                case 'pending':
+                    return `
+                        <button class="btn btn-success btn-small" onclick="updateBookingStatus('${booking.id}', 'confirmed')">
+                            <i class="fas fa-check"></i> Confirm
+                        </button>
+                        <button class="btn btn-danger btn-small" onclick="updateBookingStatus('${booking.id}', 'cancelled')">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    `;
+                case 'confirmed':
+                    return `
+                        <button class="btn btn-primary btn-small" onclick="updateBookingStatus('${booking.id}', 'in_progress')">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button class="btn btn-danger btn-small" onclick="updateBookingStatus('${booking.id}', 'cancelled')">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    `;
+                case 'in_progress':
+                    return `
+                        <button class="btn btn-success btn-small" onclick="updateBookingStatus('${booking.id}', 'completed')">
+                            <i class="fas fa-check-circle"></i> Complete
+                        </button>
+                    `;
+                case 'completed':
+                    return `
+                        <button class="btn btn-outline btn-small" onclick="invoiceBooking('${booking.id}')">
+                            <i class="fas fa-file-invoice"></i> Invoice
+                        </button>
+                    `;
+                default:
+                    return '';
+            }
+        }
+
+        function saveGarageProfile() {
+            const garageProfile = {
+                name: document.getElementById('garageNameInput').value,
+                description: document.getElementById('garageDescription').value,
+                phone: document.getElementById('garagePhone').value,
+                email: document.getElementById('garageEmail').value,
+                address: document.getElementById('garageAddress').value,
+                city: document.getElementById('garageCity').value,
+                country: document.getElementById('garageCountry').value,
+                establishedYear: parseInt(document.getElementById('garageEstYear').value),
+                isActive: document.getElementById('garageActive').checked,
+                setupComplete: true
+            };
+            
+            // Validate required fields
+            if (!garageProfile.name || !garageProfile.phone || !garageProfile.address || !garageProfile.city) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            garageApp.garage = { ...garageApp.garage, ...garageProfile };
+            saveGarageData();
+            updateUI();
+            
+            showToast('Garage profile saved successfully!', 'success');
+            
+            // Update step
+            garageApp.currentStep = 2;
+            updateSteps();
+            
+            // Add notification
+            addNotification('Profile Updated', 'Your garage profile has been updated successfully', 'info');
+            
+            // If garage is now active, send to customer system
+            if (garageApp.garage.isActive) {
+                addGarageToCustomerSystem();
+            }
+        }
+
+        function addGarageToCustomerSystem() {
+            // In a real system, this would be an API call to add the garage
+            // to the customer-facing system
+            console.log('Garage added to customer system:', garageApp.garage);
+            showToast('Your garage is now visible to customers!', 'success');
+        }
+
+        function saveSettings() {
+            const settings = {
+                name: document.getElementById('ownerName').value,
+                email: document.getElementById('ownerEmail').value,
+                phone: document.getElementById('ownerPhone').value
+            };
+            
+            garageApp.user = { ...garageApp.user, ...settings };
+            saveGarageData();
+            updateUI();
+            
+            showToast('Settings saved successfully!', 'success');
+            addNotification('Settings Updated', 'Your account settings have been updated', 'info');
+        }
+
+        function handleAddService(e) {
+            e.preventDefault();
+            
+            const service = {
+                id: Date.now(),
+                name: document.getElementById('serviceName').value,
+                description: document.getElementById('serviceDescription').value,
+                price: parseFloat(document.getElementById('servicePrice').value),
+                duration: parseInt(document.getElementById('serviceDuration').value),
+                category: document.getElementById('serviceCategory').value,
+                isActive: document.getElementById('serviceActive').checked
+            };
+            
+            garageApp.services.push(service);
+            saveGarageData();
+            
+            document.getElementById('addServiceModal').classList.remove('active');
+            document.getElementById('serviceForm').reset();
+            
+            showToast('Service added successfully!', 'success');
+            addNotification('New Service Added', `Service "${service.name}" has been added to your garage`, 'info');
+            
+            // Update step
+            garageApp.currentStep = 3;
+            updateSteps();
+            
+            // Update services page if active
+            if (document.querySelector('.nav-link[data-page="services"]').classList.contains('active')) {
+                loadServicesPage();
+            }
+        }
+
+        function handleAddMechanic(e) {
+            e.preventDefault();
+            
+            const mechanic = {
+                id: Date.now(),
+                firstName: document.getElementById('mechanicFirstName').value,
+                lastName: document.getElementById('mechanicLastName').value,
+                fullName: `${document.getElementById('mechanicFirstName').value} ${document.getElementById('mechanicLastName').value}`,
+                email: document.getElementById('mechanicEmail').value,
+                phone: document.getElementById('mechanicPhone').value,
+                specialty: document.getElementById('mechanicSpecialty').value,
+                experience: parseInt(document.getElementById('mechanicExperience').value),
+                hourlyRate: parseFloat(document.getElementById('mechanicHourlyRate').value) || 0,
+                isActive: document.getElementById('mechanicActive').checked,
+                joinedDate: new Date().toISOString().split('T')[0]
+            };
+            
+            garageApp.mechanics.push(mechanic);
+            saveGarageData();
+            
+            document.getElementById('addMechanicModal').classList.remove('active');
+            document.getElementById('mechanicForm').reset();
+            
+            showToast('Mechanic added successfully!', 'success');
+            addNotification('New Mechanic Added', `Mechanic "${mechanic.fullName}" has joined your team`, 'info');
+            
+            // Update mechanics page if active
+            if (document.querySelector('.nav-link[data-page="mechanics"]').classList.contains('active')) {
+                loadMechanicsPage();
+            }
+        }
+
+        function editService(serviceId) {
+            const service = garageApp.services.find(s => s.id === serviceId);
+            if (service) {
+                document.getElementById('addServiceModal').classList.add('active');
+                document.getElementById('serviceName').value = service.name;
+                document.getElementById('serviceDescription').value = service.description;
+                document.getElementById('servicePrice').value = service.price;
+                document.getElementById('serviceDuration').value = service.duration;
+                document.getElementById('serviceCategory').value = service.category;
+                document.getElementById('serviceActive').checked = service.isActive;
+                
+                const form = document.getElementById('serviceForm');
+                form.onsubmit = function(e) {
+                    e.preventDefault();
+                    // Update service
+                    Object.assign(service, {
+                        name: document.getElementById('serviceName').value,
+                        description: document.getElementById('serviceDescription').value,
+                        price: parseFloat(document.getElementById('servicePrice').value),
+                        duration: parseInt(document.getElementById('serviceDuration').value),
+                        category: document.getElementById('serviceCategory').value,
+                        isActive: document.getElementById('serviceActive').checked
+                    });
+                    
+                    saveGarageData();
+                    document.getElementById('addServiceModal').classList.remove('active');
+                    form.reset();
+                    form.onsubmit = handleAddService; // Reset to add mode
+                    
+                    showToast('Service updated successfully!', 'success');
+                    loadServicesPage();
+                };
+            }
+        }
+
+        function editMechanic(mechanicId) {
+            const mechanic = garageApp.mechanics.find(m => m.id === mechanicId);
+            if (mechanic) {
+                document.getElementById('addMechanicModal').classList.add('active');
+                document.getElementById('mechanicFirstName').value = mechanic.firstName;
+                document.getElementById('mechanicLastName').value = mechanic.lastName;
+                document.getElementById('mechanicEmail').value = mechanic.email;
+                document.getElementById('mechanicPhone').value = mechanic.phone;
+                document.getElementById('mechanicSpecialty').value = mechanic.specialty;
+                document.getElementById('mechanicExperience').value = mechanic.experience;
+                document.getElementById('mechanicHourlyRate').value = mechanic.hourlyRate;
+                document.getElementById('mechanicActive').checked = mechanic.isActive;
+                
+                const form = document.getElementById('mechanicForm');
+                form.onsubmit = function(e) {
+                    e.preventDefault();
+                    // Update mechanic
+                    Object.assign(mechanic, {
+                        firstName: document.getElementById('mechanicFirstName').value,
+                        lastName: document.getElementById('mechanicLastName').value,
+                        fullName: `${document.getElementById('mechanicFirstName').value} ${document.getElementById('mechanicLastName').value}`,
+                        email: document.getElementById('mechanicEmail').value,
+                        phone: document.getElementById('mechanicPhone').value,
+                        specialty: document.getElementById('mechanicSpecialty').value,
+                        experience: parseInt(document.getElementById('mechanicExperience').value),
+                        hourlyRate: parseFloat(document.getElementById('mechanicHourlyRate').value) || 0,
+                        isActive: document.getElementById('mechanicActive').checked
+                    });
+                    
+                    saveGarageData();
+                    document.getElementById('addMechanicModal').classList.remove('active');
+                    form.reset();
+                    form.onsubmit = handleAddMechanic; // Reset to add mode
+                    
+                    showToast('Mechanic updated successfully!', 'success');
+                    loadMechanicsPage();
+                };
+            }
+        }
+
+        function deleteService(serviceId) {
+            if (confirm('Are you sure you want to delete this service?')) {
+                garageApp.services = garageApp.services.filter(s => s.id !== serviceId);
+                saveGarageData();
+                showToast('Service deleted successfully!', 'success');
+                addNotification('Service Deleted', 'A service has been removed from your garage', 'warning');
+                loadServicesPage();
+            }
+        }
+
+        function deleteMechanic(mechanicId) {
+            if (confirm('Are you sure you want to delete this mechanic?')) {
+                garageApp.mechanics = garageApp.mechanics.filter(m => m.id !== mechanicId);
+                saveGarageData();
+                showToast('Mechanic deleted successfully!', 'success');
+                addNotification('Mechanic Removed', 'A mechanic has been removed from your team', 'warning');
+                loadMechanicsPage();
+            }
+        }
+
+        function updateBookingStatus(bookingId, newStatus) {
+            const booking = garageApp.bookings.find(b => b.id === bookingId);
+            if (booking) {
+                booking.status = newStatus;
+                saveGarageData();
+                
+                showToast(`Booking ${newStatus} successfully!`, 'success');
+                
+                // Add notification
+                addNotification(
+                    `Booking ${newStatus.charAt(0).toUpperCase() + newStatus.slice(1)}`,
+                    `Booking ${bookingId} has been ${newStatus}`,
+                    'info'
+                );
+                
+                // Refresh views
+                updateDashboard();
+                if (document.querySelector('.nav-link[data-page="bookings"]').classList.contains('active')) {
+                    loadBookingsPage();
+                }
+                
+                // Close modal if open
+                document.getElementById('bookingDetailsModal').classList.remove('active');
+                
+                // If completed, update customer stats and add payment notification
+                if (newStatus === 'completed') {
+                    updateCustomerStats(booking.customer, booking.price);
+                    addNotification(
+                        'Payment Ready',
+                        `Payment of KSh ${booking.price} is ready for booking ${bookingId}`,
+                        'payment'
+                    );
+                }
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            showToast(`${next.charAt(0).toUpperCase() + next.slice(1)} mode activated`, 'info');
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-mode');
+                document.getElementById('themeToggle').innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function formatTimeAgo(timestamp) {
+            const now = new Date();
+            const past = new Date(timestamp);
+            const diff = now - past;
+            
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+            
+            if (minutes < 60) {
+                return `${minutes} minute${minutes !== 1 ? 's' : ''} ago`;
+            } else if (hours < 24) {
+                return `${hours} hour${hours !== 1 ? 's' : ''} ago`;
+            } else {
+                return `${days} day${days !== 1 ? 's' : ''} ago`;
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${getToastIcon(type)}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.getElementById('toastContainer').appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'check-circle';
+                case 'error': return 'exclamation-circle';
+                case 'warning': return 'exclamation-triangle';
+                default: return 'info-circle';
+            }
+        }
+
+        // Add this function to save garage to the shared system
+function saveGarageToSystem() {
+    if (!garageApp.garage.setupComplete) {
+        return;
+    }
+    
+    // Create garage data object
+    const garageData = {
+        id: garageApp.garage.id || Date.now(),
+        name: garageApp.garage.name,
+        description: garageApp.garage.description,
+        phone: garageApp.garage.phone,
+        email: garageApp.garage.email,
+        address: garageApp.garage.address,
+        city: garageApp.garage.city,
+        country: garageApp.garage.country || 'Kenya',
+        establishedYear: garageApp.garage.establishedYear,
+        isActive: garageApp.garage.isActive,
+        setupComplete: garageApp.garage.setupComplete,
+        services: garageApp.services.filter(s => s.isActive).map(s => ({
+            name: s.name,
+            price: s.price,
+            duration: s.duration
+        })),
+        mechanicsCount: garageApp.mechanics.filter(m => m.isActive).length,
+        openingTime: '08:00', // Default or from form
+        closingTime: '18:00', // Default or from form
+        updatedAt: new Date().toISOString()
+    };
+    
+    // Save to individual garage storage
+    localStorage.setItem('clemotor_garage', JSON.stringify(garageData));
+    
+    // Also save to all garages list
+    const allGarages = JSON.parse(localStorage.getItem('clemotor_all_garages') || '[]');
+    
+    // Remove existing entry for this garage
+    const existingIndex = allGarages.findIndex(g => g.id === garageData.id);
+    if (existingIndex !== -1) {
+        allGarages.splice(existingIndex, 1);
+    }
+    
+    // Add updated garage
+    allGarages.push(garageData);
+    
+    // Save back to localStorage
+    localStorage.setItem('clemotor_all_garages', JSON.stringify(allGarages));
+    
+    console.log('Garage saved to system:', garageData.name);
+}
+
+// Update the saveGarageProfile function
+function saveGarageProfile() {
+    const garageProfile = {
+        id: garageApp.garage.id || Date.now(),
+        name: document.getElementById('garageNameInput').value,
+        description: document.getElementById('garageDescription').value,
+        phone: document.getElementById('garagePhone').value,
+        email: document.getElementById('garageEmail').value,
+        address: document.getElementById('garageAddress').value,
+        city: document.getElementById('garageCity').value,
+        country: document.getElementById('garageCountry').value,
+        establishedYear: parseInt(document.getElementById('garageEstYear').value),
+        isActive: document.getElementById('garageActive').checked,
+        setupComplete: true
+    };
+    
+    // Validate required fields
+    if (!garageProfile.name || !garageProfile.phone || !garageProfile.address || !garageProfile.city) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+    }
+    
+    garageApp.garage = { ...garageApp.garage, ...garageProfile };
+    saveGarageData();
+    
+    // Save to shared system
+    saveGarageToSystem();
+    
+    updateUI();
+    showToast('Garage profile saved and listed on customer platform!', 'success');
+    
+    // Update step
+    garageApp.currentStep = 2;
+    updateSteps();
+    
+    // Add notification
+    addNotification('Profile Updated', 'Your garage is now visible to customers!', 'info');
+}
+
+// Function to sync garage data (run periodically)
+function syncGarageData() {
+    console.log('Syncing garage data...');
+    
+    // In customer dashboard
+    if (window.location.href.includes('customer-dashboard')) {
+        loadGarages();
+        if (appState.currentPage === 'garages' || appState.currentPage === 'dashboard') {
+            loadGaragesPage();
+            updateDashboard();
+        }
+    }
+    
+    // In garage dashboard
+    if (window.location.href.includes('garage-dashboard')) {
+        saveGarageToSystem();
+    }
+}
+
+// Run sync every 30 seconds
+setInterval(syncGarageData, 30000);
+
+// Also sync when page becomes visible
+document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+        syncGarageData();
+    }
+});
+
+// Email service functions
+async function sendEmailNotification(template, bookingData, recipientEmail = null) {
+    try {
+        // Use recipient email or customer email
+        const toEmail = recipientEmail || appState.user?.email;
+        
+        if (!toEmail) {
+            console.error('No email address found');
+            return false;
+        }
+        
+        // For demo/testing, use a mock function
+        if (window.location.hostname === 'localhost' || !window.location.hostname) {
+            return sendMockEmail(template, bookingData, toEmail);
+        }
+        
+        // For production, use your backend/function
+        const response = await fetch('/.netlify/functions/send-email', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                to: toEmail,
+                template: template,
+                data: {
+                    customerName: appState.user?.name || 'Customer',
+                    customerEmail: appState.user?.email,
+                    customerPhone: appState.user?.phone,
+                    ...bookingData
+                }
+            })
+        });
+        
+        if (response.ok) {
+            console.log(`${template} email sent successfully`);
+            return true;
+        } else {
+            console.error('Failed to send email:', await response.text());
+            return false;
+        }
+        
+    } catch (error) {
+        console.error('Error sending email:', error);
+        // Fall back to mock email
+        return sendMockEmail(template, bookingData, recipientEmail);
+    }
+}
+
+function sendMockEmail(template, bookingData, toEmail) {
+    console.log('Mock email sent:', {
+        template,
+        to: toEmail,
+        data: bookingData
+    });
+    
+    // Show a notification to user
+    const emailTemplates = {
+        'booking_created': {
+            title: 'Booking Request Sent',
+            message: 'A confirmation email has been sent to your inbox.'
+        },
+        'booking_confirmed': {
+            title: 'Booking Confirmed!',
+            message: 'Check your email for booking confirmation details.'
+        },
+        'booking_completed': {
+            title: 'Service Completed',
+            message: 'Completion email sent to your inbox.'
+        }
+    };
+    
+    const templateInfo = emailTemplates[template] || {
+        title: 'Notification Sent',
+        message: 'Email notification has been sent.'
+    };
+    
+    showToast(`${templateInfo.title} - ${templateInfo.message}`, 'success');
+    
+    return true; // Always return true for mock
+}
+
+// Function to send email to garage owner
+async function notifyGarageOwner(bookingData, garageEmail) {
+    if (!garageEmail) {
+        console.log('No garage email found');
+        return false;
+    }
+    
+    try {
+        const response = await fetch('/.netlify/functions/send-email', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                to: garageEmail,
+                template: 'new_booking_for_garage',
+                subject: `New Booking: ${bookingData.serviceType}`,
+                data: {
+                    customerName: appState.user?.name || 'Customer',
+                    customerPhone: appState.user?.phone,
+                    ...bookingData
+                }
+            })
+        });
+        
+        return response.ok;
+    } catch (error) {
+        console.error('Error notifying garage:', error);
+        return false;
+    }
+}
+
+// Sync on page load
+window.addEventListener('load', syncGarageData);
+
+
+        // Function to sync garage data (run periodically)
+function syncGarageData() {
+    console.log('Syncing garage data...');
+    
+    // In customer dashboard
+    if (window.location.href.includes('customer-dashboard')) {
+        loadGaragesFromGarageSystem();
+        if (appState.currentPage === 'garages' || appState.currentPage === 'dashboard') {
+            loadGaragesPage();
+            updateDashboard();
+        }
+    }
+    
+    // In garage dashboard
+    if (window.location.href.includes('garage-dashboard')) {
+        saveGarageToSystem();
+    }
+}
+
+// Run sync every 30 seconds
+setInterval(syncGarageData, 30000);
+
+// Also sync when page becomes visible
+document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+        syncGarageData();
+    }
+});
+        
+function saveGarageToSystem() {
+    // Get all garage data
+    const garageData = {
+        id: Date.now(),
+        name: document.getElementById('garageName').value || 'My Garage',
+        email: document.getElementById('garageEmail').value || '',
+        phone: document.getElementById('garagePhone').value || '',
+        address: document.getElementById('garageAddress').value || '',
+        city: document.getElementById('garageCity').value || '',
+        country: document.getElementById('garageCountry').value || 'Kenya',
+        description: document.getElementById('garageDescription').value || '',
+        services: getActiveServices(), // Function to get active services
+        openingTime: document.getElementById('openingTime').value || '08:00',
+        closingTime: document.getElementById('closingTime').value || '18:00',
+        isActive: true,
+        setupComplete: true,
+        createdAt: new Date().toISOString()
+    };
+    
+    // Save to localStorage
+    localStorage.setItem('clemotor_garage', JSON.stringify(garageData));
+    
+    // Also add to a list of all garages
+    const allGarages = JSON.parse(localStorage.getItem('clemotor_all_garages') || '[]');
+    
+    // Check if garage already exists
+    const existingIndex = allGarages.findIndex(g => g.email === garageData.email);
+    if (existingIndex === -1) {
+        allGarages.push(garageData);
+    } else {
+        allGarages[existingIndex] = garageData;
+    }
+    
+    localStorage.setItem('clemotor_all_garages', JSON.stringify(allGarages));
+    
+    console.log('Garage saved to system:', garageData.name);
+}
+
+// Add this function to get active services
+function getActiveServices() {
+    // This should return an array of active service names
+    // Example implementation:
+    const services = [];
+    const serviceElements = document.querySelectorAll('.service-item.active');
+    serviceElements.forEach(el => {
+        services.push({
+            name: el.querySelector('.service-name').textContent,
+            isActive: true,
+            price: el.querySelector('.service-price')?.textContent || ''
+        });
+    });
+    return services;
+}
+
+document.getElementById('saveGarageProfileBtn').addEventListener('click', function() {
+    // ... existing save logic ...
+    saveGarageToSystem();
+    showToast('Profile saved and listed on customer platform!', 'success');
+});
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        applyTheme(savedTheme);
+    </script>
+</body>
+</html>
